@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y2DWc3aRouXdTGW6Tda5Uf6Tm6j5UtzuwcNXi8jnjXE='; style-src 'sha256-Bh5T9nnMggQJJEfqOPrfVnCeTZziQNfLDmfazleSl5Y='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="mtt-lab-walkthrough; created with AI assistance, reviewed by the trainer">
+<title>Lab 03: Create a task notification agent and workflow · Copilot Studio</title>
+<style>/* mtt-lab-walkthrough styles. Colours come only from the theme tokens the builder writes from the
+   official brand kit (animation-studio brands/kits.json); every text/background pair is contrast-checked. */
+:root{--bg:#F4F3F5;--surface:#FFFFFF;--text:#091F2C;--muted:#454142;--line:#D7D2CB;--link:#2A446F;--accent:#0078D4;--on-accent:#FFFFFF;--focus:#0078D4;--head-bg:#091F2C;--head-text:#FFFFFF;--head-chip:#2A446F;--info-bg:#8DC8E8;--info-text:#091F2C;--ok-bg:#D4EC8E;--ok-text:#091F2C;--warn-bg:#FFE399;--warn-text:#091F2C;--code-bg:#E8E6DF;--code-text:#091F2C;--stage-bg:#091F2C;--stage-text:#FFFFFF;--cap-bg:#2A446F;--cap-text:#FFFFFF;--ctl-bg:#FFFFFF;--ctl-text:#091F2C;--ctl-line:#D7D2CB;--ring:#C03BC4;--ring-halo:#D59ED7;--sc-bg:#FFFFFF;--sc-text:#091F2C;--sc-muted:#454142;--sc-chrome:#F4F3F5;--sc-card:#FFFFFF;--sc-line:#D7D2CB;--sc-line-strong:#8C8279;--sc-bar:#2A446F;--sc-bar-text:#FFFFFF;--sc-accent:#0078D4;--sc-on-accent:#FFFFFF;--sc-sel:#8DC8E8;--sc-user:#8DC8E8;--sc-note:#FFE399;--sc-ok-bg:#D4EC8E;--sc-ok-text:#091F2C;--sc-term-bg:#091F2C;--sc-term-text:#FFFFFF;--sc-term-line:#454142;--sc-dim:rgba(9,31,44,.45);--font:"Segoe UI", "Segoe UI Web (West European)", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;--font-head:"Segoe UI Semibold", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;--font-mono:"Cascadia Code", Consolas, "Courier New", monospace;}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5}
+a{color:var(--link);text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.lw-skip{position:absolute;left:-9999px;top:0;background:var(--head-bg);color:var(--head-text);padding:8px 12px;z-index:100}
+.lw-skip:focus{left:8px;top:8px}
+.lw-offscreen{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.lw-hidden{display:none!important}
+h1,h2,h3,h4{font-family:var(--font-head);font-weight:600;line-height:1.25;margin:0 0 .4em}
+code,pre,kbd{font-family:var(--font-mono)}
+.lw-logo{height:30px;width:auto;display:block}
+/* top bar */
+.lw-top{position:sticky;top:0;z-index:30;background:var(--head-bg);color:var(--head-text);display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px}
+.lw-top a{color:var(--head-text)}
+.lw-top h1{font-size:1.1rem;margin:0}
+.lw-top .lw-meta{font-size:.875rem;color:var(--head-text);opacity:1}
+.lw-top .lw-grow{flex:1}
+.lw-modes{display:flex;gap:4px;background:var(--head-chip);border-radius:999px;padding:3px}
+.lw-modes button{border:0;background:transparent;color:var(--head-text);padding:6px 14px;border-radius:999px;font:inherit;font-size:.875rem;cursor:pointer}
+.lw-modes button[aria-pressed=true]{background:var(--surface);color:var(--text);font-weight:600}
+.lw-homelink{font-size:.875rem;font-weight:600}
+/* learner guide */
+main.lw-guide{max-width:960px;margin:0 auto;padding:24px 24px 64px}
+.lw-hero{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:24px}
+.lw-hero .lw-kicker{font-size:.875rem;color:var(--muted);margin:0 0 4px}
+.lw-hero h2{font-size:1.75rem}
+.lw-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0;padding:0;list-style:none}
+.lw-flow li{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.875rem}
+.lw-flow li+li:before{content:"→ ";color:var(--muted)}
+.lw-progressrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+progress{width:220px;height:12px;accent-color:var(--accent)}
+.lw-toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.lw-toc a{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:var(--bg);font-size:.875rem;text-decoration:none}
+section.lw-s{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 20px;scroll-margin-top:72px}
+section.lw-s h2{font-size:1.35rem}
+.lw-exhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.lw-exmeta{color:var(--muted);font-size:.9rem}
+.lw-btn-ghost,.lw-watch,button.lw-copy,#lw-reset{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--accent);color:var(--link);background:var(--bg);border-radius:6px;padding:4px 12px;font:inherit;font-size:.875rem;font-weight:600;text-decoration:none;cursor:pointer}
+.lw-watch{margin-left:auto}
+.lw-what,.lw-why,.lw-know,.lw-watchout,.lw-safe{border-radius:8px;padding:12px 16px;margin:12px 0}
+.lw-what{background:var(--bg);border:1px solid var(--line)}
+.lw-why{background:var(--info-bg);color:var(--info-text)}
+.lw-know{background:var(--ok-bg);color:var(--ok-text)}
+.lw-watchout{background:var(--warn-bg);color:var(--warn-text)}
+.lw-safe{background:var(--bg);border:2px solid var(--accent)}
+.lw-why a,.lw-know a,.lw-watchout a{color:inherit;font-weight:600}
+.lw-label{display:block;font-weight:700;font-size:.8rem;letter-spacing:.02em;margin-bottom:2px}
+ol.lw-steps{list-style:none;padding:0;margin:8px 0;counter-reset:st}
+ol.lw-steps>li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+ol.lw-steps>li:first-child{border-top:0}
+ol.lw-steps input[type=checkbox]{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.lw-stepnum:before{content:counter(st) ". ";font-weight:700}
+.lw-fields{border-collapse:collapse;margin:6px 0;font-size:.9rem}
+.lw-fields th,.lw-fields td{border:1px solid var(--line);padding:4px 10px;text-align:left;vertical-align:top}
+.lw-fields th{background:var(--bg);font-weight:600}
+.lw-copybox{display:flex;gap:8px;align-items:flex-start;background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:8px 10px;margin:6px 0}
+.lw-copybox pre{margin:0;flex:1;white-space:pre-wrap;word-break:break-word;font-size:.85rem}
+.lw-copybox button.lw-copy{background:var(--surface);color:var(--link)}
+.lw-badge{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:0 8px;margin-left:6px}
+table.lw-t2{border-collapse:collapse;width:100%;font-size:.92rem}
+table.lw-t2 th,table.lw-t2 td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.lw-t2 th{background:var(--bg)}
+.lw-appendix pre{background:var(--code-bg);color:var(--code-text);padding:12px;border-radius:8px;white-space:pre-wrap;font-size:.85rem}
+.lw-diff-add{font-weight:600}
+footer.lw-foot{max-width:960px;margin:0 auto;padding:16px 24px 48px;color:var(--muted);font-size:.875rem}
+footer.lw-foot p{margin:.4em 0}
+.lw-ai{font-weight:600;color:var(--text)}
+/* presenter */
+#lw-presenter{display:none}
+body.mode-presenter{overflow:hidden;background:var(--stage-bg)}
+body.mode-presenter .lw-top,body.mode-presenter main.lw-guide,body.mode-presenter footer.lw-foot,body.mode-presenter .lw-skip{display:none}
+body.mode-presenter #lw-presenter{display:flex;position:fixed;inset:0;flex-direction:column;align-items:center;gap:8px;padding:12px;background:var(--stage-bg);color:var(--stage-text);z-index:40}
+#lw-presenter:fullscreen{background:var(--stage-bg)}
+#lw-stagebox{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 2px 14px rgba(0,0,0,.35);flex:none}
+#lw-stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;background:var(--sc-bg);color:var(--sc-text);overflow:hidden;font-family:var(--font)}
+#lw-scene{position:absolute;inset:0}
+#lw-cursor{position:absolute;left:0;top:0;width:34px;height:34px;z-index:20;opacity:0;pointer-events:none;transform:translate(800px,450px)}
+#lw-cursor.is-on{opacity:1}
+#lw-ring{position:absolute;z-index:15;border:4px solid var(--ring);border-radius:10px;opacity:0;pointer-events:none;box-shadow:0 0 0 4px var(--ring-halo)}
+#lw-ring.is-on{opacity:1;animation:lw-pulse 1.6s ease-in-out infinite}
+@keyframes lw-pulse{50%{box-shadow:0 0 0 10px var(--ring-halo)}}
+.lw-ripple{position:absolute;z-index:19;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid var(--ring);pointer-events:none;animation:lw-rip .6s ease-out forwards}
+@keyframes lw-rip{to{transform:scale(4);opacity:0}}
+.lw-caption{width:100%;max-width:1600px;height:124px;flex:none;display:flex;gap:16px;background:var(--cap-bg);color:var(--cap-text);border-radius:10px;padding:10px 16px;overflow:auto}
+.lw-caption .lw-captext{flex:1;min-width:0}
+#lw-cap-step{font-size:.8rem;font-weight:700;margin:0;color:var(--cap-text)}
+#lw-cap-title{font-size:1.15rem;font-weight:600;margin:2px 0;font-family:var(--font-head)}
+#lw-cap-sub{font-size:.95rem;margin:0}
+#lw-cap-copy{flex:0 1 40%;display:flex;flex-direction:column;gap:4px;background:var(--code-bg);color:var(--code-text);border-radius:8px;padding:6px 10px}
+#lw-cap-copy b{font-size:.75rem}
+#lw-cap-copytext{margin:0;font-size:.8rem;white-space:pre-wrap;overflow:auto;max-height:64px}
+.lw-controls{width:100%;max-width:1600px;height:56px;flex:none;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto}
+.lw-controls button,.lw-controls select,.lw-controls a{font:inherit;font-size:.875rem;border:1px solid var(--ctl-line);background:var(--ctl-bg);color:var(--ctl-text);border-radius:6px;padding:6px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.lw-controls button[disabled]{opacity:.55;cursor:default}
+.lw-controls .lw-primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.lw-controls .lw-keys{font-size:.8rem;color:var(--stage-text);margin-left:auto;white-space:nowrap}
+#lw-jump{max-width:260px;text-overflow:ellipsis}
+@media (max-width:1366px){.lw-controls .lw-keys{display:none}}
+@media (max-width:1100px){#lw-jump{max-width:200px}.lw-controls button,.lw-controls select,.lw-controls a{padding:6px 8px}}
+.lw-controls label{font-size:.8rem;color:var(--stage-text)}
+/* scenes: simplified recreations (generic, labelled) */
+.lw-app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--sc-bg);font-size:20px}
+.lw-browser{height:40px;flex:none;display:flex;align-items:center;gap:16px;padding:0 16px;background:var(--sc-chrome);border-bottom:1px solid var(--sc-line)}
+.lw-dots i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sc-line);margin-right:6px}
+.lw-url{flex:1;max-width:760px;background:var(--sc-bg);border:1px solid var(--sc-line);border-radius:999px;padding:2px 16px;font-size:16px;color:var(--sc-muted)}
+.lw-appbar{height:56px;flex:none;display:flex;align-items:center;gap:14px;padding:0 20px;background:var(--sc-bar);color:var(--sc-bar-text)}
+.lw-appmark{width:26px;height:26px;border-radius:7px;background:var(--sc-bar-text);opacity:.85}
+.lw-appname{font-weight:600;font-size:22px}
+.lw-appbar-right{margin-left:auto}
+.lw-body{flex:1;display:flex;min-height:0;position:relative}
+.lw-nav{width:150px;flex:none;background:var(--sc-chrome);border-right:1px solid var(--sc-line);padding:12px 8px;display:flex;flex-direction:column;gap:4px}
+.lw-navitem{display:block;padding:10px 12px;border-radius:8px;font-size:18px}
+.lw-navitem.is-active{background:var(--sc-sel);font-weight:600}
+.lw-side{width:360px;flex:none;border-right:1px solid var(--sc-line);padding:16px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.lw-side--narrow{width:250px}
+.lw-main{flex:1;min-width:0;display:flex;flex-direction:column;padding:16px 24px;gap:10px;position:relative}
+.lw-scroll{flex:1;min-height:0;overflow:auto;padding-right:6px}
+.lw-pagehead{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
+.lw-pagehead h3{font-size:28px;margin:0}
+.lw-pagehead--azure h3{font-size:30px}
+.lw-crumb{margin:0;font-size:16px;color:var(--sc-muted)}
+.lw-grow{flex:1}
+.lw-muted{color:var(--sc-muted);margin:0}
+.lw-tabs{display:flex;gap:4px;border-bottom:2px solid var(--sc-line);flex:none}
+.lw-tab{padding:8px 16px;font-size:18px;border-bottom:4px solid transparent;margin-bottom:-2px}
+.lw-tab.is-active{border-bottom-color:var(--sc-accent);font-weight:600}
+.lw-tabpanel{display:none}.lw-tabpanel.is-active{display:block}
+.lw-sec{border:1px solid var(--sc-line);border-radius:10px;padding:14px 18px;margin:0 0 14px;background:var(--sc-card)}
+.lw-sechead{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.lw-sec h4,.lw-sechead h4{font-size:21px;margin:0 0 6px}
+.lw-sectitle{display:block}
+.lw-empty{color:var(--sc-muted);margin:4px 0}
+.lw-note{background:var(--sc-note);border-radius:8px;padding:8px 12px;font-size:17px;margin:6px 0}
+.lw-btn{display:inline-flex;align-items:center;justify-content:center;padding:6px 14px;border:1px solid var(--sc-line-strong);border-radius:6px;background:var(--sc-card);font-size:18px;white-space:nowrap}
+.lw-btn--primary{background:var(--sc-accent);border-color:var(--sc-accent);color:var(--sc-on-accent);font-weight:600}
+.lw-icon{min-width:40px;font-weight:700}
+.lw-btnrow{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.lw-form{display:flex;flex-direction:column;gap:10px;margin:6px 0}
+.lw-field{display:grid;grid-template-columns:300px 1fr;align-items:start;gap:4px 14px}
+.lw-field-label{font-size:18px;font-weight:600;padding-top:6px}
+.lw-input{display:block;min-height:40px;border:1px solid var(--sc-line-strong);border-radius:6px;padding:6px 12px;background:var(--sc-bg);font-size:18px;white-space:pre-wrap;word-break:break-word}
+.lw-input:empty:before{content:attr(data-placeholder);color:var(--sc-muted)}
+.lw-input--textarea{min-height:110px}
+.lw-input--select:after{content:" ▾";color:var(--sc-muted)}
+.lw-input--toggle{display:inline-block;justify-self:start;min-width:90px;border-radius:999px;text-align:center}
+.lw-field.is-on .lw-input--toggle{background:var(--sc-accent);color:var(--sc-on-accent);border-color:var(--sc-accent)}
+.lw-input.is-typing:after{content:"|";animation:lw-blink 1s steps(1) infinite}
+@keyframes lw-blink{50%{opacity:0}}
+.lw-fill,.lw-help{grid-column:2;font-size:16px;color:var(--sc-muted)}
+.lw-fill b{color:var(--sc-text)}
+.lw-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lw-list>li{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--sc-line);border-radius:8px;background:var(--sc-card);font-size:18px;flex-wrap:wrap}
+.lw-list>li.is-active{background:var(--sc-sel)}
+.lw-list>li>span{color:var(--sc-muted);flex:1 1 100%;font-size:16px}
+.lw-list>li>em{font-style:normal;font-size:15px;border:1px solid var(--sc-line);border-radius:999px;padding:0 8px;color:var(--sc-muted)}
+.lw-list>li>.lw-btn{margin-left:auto}
+.lw-list .lw-group{border:0;background:transparent;padding:8px 4px 0;font-size:15px;font-weight:700;color:var(--sc-muted)}
+.lw-agents>li{flex-wrap:nowrap}.lw-agents>li>span{display:none}
+.lw-avatar{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--sc-sel);font-weight:700}
+.lw-status{font-style:normal;font-size:15px;background:var(--sc-ok-bg);color:var(--sc-ok-text);border-radius:999px;padding:1px 10px}
+.lw-steps>li{padding:6px 10px}
+.lw-tiles{display:flex;flex-wrap:wrap;gap:12px}
+.lw-tile{display:flex;flex-direction:column;gap:6px;align-items:flex-start;justify-content:center;width:200px;min-height:96px;border:1px solid var(--sc-line);border-radius:10px;padding:12px;background:var(--sc-card);font-size:18px}
+.lw-tile b{font-size:22px}
+.lw-chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.lw-chip{border:1px solid var(--sc-line-strong);border-radius:999px;padding:4px 14px;font-size:17px}
+.lw-chip.is-active{background:var(--sc-sel);font-weight:600}
+.lw-search{display:block}
+.lw-search--top{width:620px}
+.lw-search--top .lw-input{border-radius:999px;min-height:36px;padding:4px 16px;font-size:16px;color:var(--sc-text)}
+.lw-dim{position:absolute;inset:0;background:var(--sc-dim)}
+.lw-modal{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:920px;max-height:740px;overflow:hidden;background:var(--sc-bg);border-radius:12px;padding:20px 24px;box-shadow:0 8px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:8px}
+.lw-options>li{cursor:default}
+.lw-msgs{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:6px 2px}
+.lw-msg{display:flex;flex-direction:column;max-width:86%}
+.lw-msg--user{align-self:flex-end;align-items:flex-end}
+.lw-msg--system{align-self:center;max-width:94%}
+.lw-bubble{display:inline-block;border-radius:12px;padding:10px 14px;font-size:18px;background:var(--sc-card);border:1px solid var(--sc-line);white-space:pre-wrap}
+.lw-msg--user .lw-bubble{background:var(--sc-user);border-color:var(--sc-user)}
+.lw-msg--system .lw-bubble{background:var(--sc-note);border:0;font-size:16px}
+.lw-card{display:block;border:1px solid var(--sc-line-strong);border-radius:10px;padding:12px 14px;background:var(--sc-card);margin-top:6px}
+.lw-card p{margin:4px 0;font-size:17px}
+.lw-composer{display:flex;gap:8px;align-items:stretch;flex:none}
+.lw-compose-input{flex:1}
+.lw-compose-input .lw-input{min-height:46px}
+.lw-testpane{width:500px;flex:none;border-left:1px solid var(--sc-line);padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:var(--sc-chrome)}
+.lw-activity{border-top:1px solid var(--sc-line);padding-top:6px;flex:none;max-height:240px;overflow:auto}
+.lw-activity h5{margin:0 0 4px;font-size:17px}
+.lw-chatmain{max-width:none}
+.lw-panel{width:520px;flex:none;border-left:1px solid var(--sc-line);padding:16px 20px;background:var(--sc-bg);overflow:auto;box-shadow:-6px 0 18px rgba(0,0,0,.12)}
+.lw-panel h4{font-size:22px}
+.lw-panel .lw-field{grid-template-columns:1fr;gap:2px}
+.lw-panel .lw-form{gap:6px}
+.lw-panel .lw-field-label{font-size:16px;padding-top:0}
+.lw-panel .lw-input{min-height:34px;padding:4px 10px;font-size:17px}
+.lw-panel .lw-input--textarea{min-height:90px}
+.lw-panel .lw-fill,.lw-panel .lw-help{grid-column:1}
+.lw-table{border-collapse:collapse;width:100%;font-size:17px;margin:8px 0}
+.lw-table th,.lw-table td{border-bottom:1px solid var(--sc-line);padding:8px 10px;text-align:left}
+.lw-table th{color:var(--sc-muted);font-weight:600}
+.lw-cmdbar{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--sc-line);padding-bottom:8px}
+.lw-essentials{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin:6px 0 12px}
+.lw-essentials dt{color:var(--sc-muted);font-size:16px}.lw-essentials dd{margin:0;font-size:18px}
+.lw-wiztabs .lw-tab{font-size:17px}
+.lw-wizfoot{display:flex;gap:10px;border-top:1px solid var(--sc-line);padding-top:10px;flex:none}
+.lw-banner{display:block;background:var(--sc-ok-bg);color:var(--sc-ok-text);border-radius:6px;padding:8px 12px;font-weight:600;margin:6px 0}
+.lw-summary{display:grid;grid-template-columns:320px 1fr;gap:4px 16px;font-size:17px}
+.lw-summary dt{color:var(--sc-muted)}.lw-summary dd{margin:0}
+.lw-toast{position:absolute;right:20px;top:110px;z-index:12;width:440px;background:var(--sc-bg);border:1px solid var(--sc-line-strong);border-left:6px solid var(--sc-accent);border-radius:8px;padding:12px 16px;font-size:17px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.lw-shell{height:330px;flex:none;background:var(--sc-term-bg);color:var(--sc-term-text);border-radius:8px;display:flex;flex-direction:column;font-family:var(--font-mono)}
+.lw-shellhead{padding:6px 12px;font-size:15px;border-bottom:1px solid var(--sc-term-line)}
+.lw-shellbody{flex:1;overflow:auto;padding:8px 12px;font-size:17px}
+.lw-line{white-space:pre-wrap;word-break:break-all}
+.lw-line--cmd:before{content:"$ "}
+.lw-shellinput:before{content:none}
+.lw-shellinput{display:flex;gap:6px}
+.lw-shellinput .lw-input{border:0;background:transparent;color:inherit;min-height:0;padding:0;font-family:var(--font-mono)}
+.lw-canvas{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:16px}
+.lw-flowcard{display:flex;flex-direction:column;width:520px;border:1px solid var(--sc-line-strong);border-left:8px solid var(--sc-accent);border-radius:8px;padding:10px 14px;background:var(--sc-card)}
+.lw-flowcard em{font-style:normal;font-size:15px;color:var(--sc-muted)}
+.lw-flowcard b{font-size:19px}
+.lw-connector{width:2px;height:28px;background:var(--sc-line-strong)}
+.lw-addaction{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;border:1px solid var(--sc-line-strong);background:var(--sc-bg);font-size:24px}
+.lw-grid{border-collapse:collapse;font-size:17px}
+.lw-grid th{background:var(--sc-chrome);color:var(--sc-muted);font-weight:600;border:1px solid var(--sc-line);padding:4px 10px;min-width:44px}
+.lw-grid td{border:1px solid var(--sc-line);padding:6px 10px;min-width:150px}
+.lw-grid td.lw-hdr{font-weight:700}
+.lw-formula{display:flex;gap:10px;align-items:center}
+.lw-formula em{font-style:italic;color:var(--sc-muted)}
+.lw-formula .lw-input{flex:1;min-height:34px}
+.lw-sheets{display:flex;gap:6px;border-top:1px solid var(--sc-line);padding-top:6px}
+.lw-sheet{padding:4px 14px;border-radius:4px;font-size:16px}.lw-sheet.is-active{background:var(--sc-sel);font-weight:600}
+.lw-mail>li{flex-direction:column;align-items:flex-start;gap:2px}.lw-mail>li>em{border:0;padding:0}
+.lw-reading{padding:8px 12px}
+.lw-body-text{font-family:var(--font);font-size:18px;white-space:pre-wrap}
+.lw-explorer h5{margin:0 0 6px;font-size:16px;color:var(--sc-muted)}
+.lw-editor{padding:0}
+.lw-edtab{padding:8px 16px;background:var(--sc-chrome);border-bottom:1px solid var(--sc-line);font-size:16px}
+.lw-code{font-family:var(--font-mono);font-size:17px;padding:8px 0;background:var(--sc-bg)}
+.lw-codeline{display:flex;gap:16px;padding:1px 16px}
+.lw-codeline em{font-style:normal;color:var(--sc-muted);width:36px;text-align:right;flex:none}
+.lw-codeline .lw-input{border:0;padding:0;min-height:0;background:transparent;font-family:var(--font-mono);font-size:17px}
+.lw-files>li>span{flex:1 1 auto}
+.lw-split{display:flex;flex:1;min-height:0;gap:12px}
+.lw-menu{position:absolute;z-index:18;background:var(--sc-bg);border:1px solid var(--sc-line-strong);border-radius:8px;box-shadow:0 8px 28px rgba(0,0,0,.22);padding:6px;display:flex;flex-direction:column}
+.lw-menuitem{display:block;padding:10px 14px;border-radius:6px;font-size:18px;white-space:nowrap}
+/* storyline page */
+.st-hero{background:var(--head-bg);color:var(--head-text);padding:32px 24px 40px}
+.st-hero a{color:var(--head-text)}
+.st-wrap{max-width:1040px;margin:0 auto}
+.st-hero h1{font-size:2.2rem;margin:16px 0 8px}
+.st-persona{display:flex;gap:16px;align-items:center;margin:20px 0 8px}
+.st-avatar{width:64px;height:64px;border-radius:50%;background:var(--head-chip);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:700}
+.st-quote{font-size:1.25rem;margin:8px 0;font-weight:600}
+.st-tag{display:inline-block;border:1px solid currentColor;border-radius:999px;padding:4px 14px;font-weight:600;margin:8px 0}
+main.st-main{max-width:1040px;margin:0 auto;padding:24px}
+.st-beats{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+.st-beat{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.st-when{font-weight:700}
+.st-when b{display:block;font-size:1.6rem;font-family:var(--font-head)}
+.st-verb{display:inline-block;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:0 10px;font-weight:700;font-size:.9rem}
+.st-chat{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.st-chat p{margin:0;max-width:80%;border-radius:10px;padding:6px 12px;background:var(--bg);border:1px solid var(--line)}
+.st-chat p.st-me{align-self:flex-end;background:var(--info-bg);color:var(--info-text);border-color:var(--info-bg)}
+.st-touch{font-size:.9rem;color:var(--muted)}
+.st-result{display:inline-block;background:var(--ok-bg);color:var(--ok-text);border-radius:6px;padding:2px 10px;font-weight:600;font-size:.9rem}
+.st-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.st-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.st-card a.st-cta{display:inline-block;margin:6px 8px 0 0;background:var(--accent);color:var(--on-accent);border-radius:6px;padding:6px 14px;font-weight:600;text-decoration:none}
+.st-card a.st-cta2{display:inline-block;margin:6px 8px 0 0;border:1px solid var(--accent);color:var(--link);border-radius:6px;padding:5px 14px;font-weight:600;text-decoration:none}
+.st-close{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--head-bg);color:var(--head-text);padding:20px 24px;margin-top:32px}
+.st-close a{color:var(--head-text)}
+/* reduced motion: no travel, no typing, no pulse */
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+/* print the learner guide only */
+@media print{
+  .lw-top,#lw-presenter,.lw-watch,button.lw-copy,#lw-reset,.lw-progressrow,.lw-skip,.lw-toc{display:none!important}
+  body{background:#FFFFFF;color:#000000;font-size:11pt}
+  section.lw-s,.lw-hero{border:1px solid #808080;break-inside:avoid-page}
+  a{color:#000000}
+  a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
+  ol.lw-steps input[type=checkbox]{-webkit-appearance:none;appearance:none;border:1.5px solid #000000;width:14px;height:14px}
+  .lw-why,.lw-know,.lw-watchout,.lw-safe,.lw-copybox,.lw-appendix pre{background:#FFFFFF!important;color:#000000!important;border:1px solid #808080}
+}
+@media (max-width:700px){.lw-top{padding:8px 12px}main.lw-guide{padding:12px}.st-beat{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="mode-guide">
+<a class="lw-skip" href="#guide-main">Skip to the learner guide</a>
+<header class="lw-top"><h1>Lab 03: Create a task notification agent and workflow</h1><span class="lw-meta">Copilot Studio · Tuesday 1 December 2026</span><span class="lw-grow"></span><a class="lw-homelink" href="index.html">Storyline</a><a class="lw-homelink" href="assets/cs-task-alert/cs-task-alert-files.zip" download>Lab files</a><div class="lw-modes" role="group" aria-label="View"><button type="button" data-mode="presenter" aria-pressed="false">Presenter walkthrough</button><button type="button" data-mode="guide" aria-pressed="true">Learner guide</button></div></header>
+<main id="guide-main" class="lw-guide" tabindex="-1">
+<section class="lw-hero" id="overview"><svg class="lw-logo" role="img" aria-label="Microsoft" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-496 -888 1576 336"><path fill="#737373" fill-rule="evenodd" d="M112 -821 C112 -821 112 -821 159 -821 C159 -821 159 -821 159 -619 C159 -619 159 -619 125 -619 C125 -619 125 -619 125 -747 C125 -756 125 -769 126 -784 C126 -784 126 -784 126 -784 C124 -778 123 -771 121 -768 C121 -768 121 -768 61 -619 C61 -619 61 -619 38 -619 C38 -619 38 -619 -22 -766 C-23 -770 -25 -776 -27 -784 C-27 -784 -27 -784 -28 -784 C-27 -780 -27 -776 -27 -771 C-26 -760 -26 -751 -26 -743 C-26 -743 -26 -743 -26 -619 C-26 -619 -26 -619 -59 -619 C-59 -619 -59 -619 -59 -821 C-59 -821 -59 -821 -9 -821 C-9 -821 -9 -821 41 -694 C46 -683 49 -674 50 -668 C50 -668 50 -668 51 -668 C51 -668 51 -668 60 -694 Z M192 -619 C226 -619 226 -619 226 -619 C226 -764 226 -764 226 -764 C192 -764 192 -764 192 -764 C192 -619 192 -619 192 -619 Z M210 -825 C204 -825 199 -823 195 -819 C191 -816 189 -811 189 -805 C189 -800 191 -795 195 -791 C199 -788 204 -786 210 -786 C215 -786 220 -788 224 -791 C228 -795 230 -800 230 -805 C230 -811 228 -815 224 -819 C220 -823 215 -825 210 -825 Z M346 -765 C340 -767 334 -767 327 -767 C312 -767 298 -764 286 -757 C274 -751 265 -741 259 -729 C253 -717 250 -703 250 -688 C250 -674 253 -662 259 -651 C265 -640 273 -631 284 -625 C295 -619 307 -616 321 -616 C337 -616 351 -619 362 -625 C363 -626 363 -626 363 -626 C363 -657 363 -657 363 -657 C361 -656 361 -656 361 -656 C356 -652 351 -649 345 -647 C339 -645 333 -644 328 -644 C315 -644 304 -648 296 -656 C289 -665 285 -676 285 -691 C285 -705 289 -717 297 -726 C305 -735 316 -739 329 -739 C340 -739 351 -735 361 -728 C363 -727 363 -727 363 -727 C363 -760 363 -760 363 -760 C362 -760 362 -760 362 -760 C358 -762 353 -764 346 -765 Z M458 -766 C450 -766 442 -764 436 -758 C430 -753 426 -747 423 -739 C422 -739 422 -739 422 -739 C422 -764 422 -764 422 -764 C388 -764 388 -764 388 -764 C388 -619 388 -619 388 -619 C422 -619 422 -619 422 -619 C422 -693 422 -693 422 -693 C422 -706 425 -716 431 -724 C436 -732 444 -736 453 -736 C456 -736 459 -735 463 -734 C467 -733 469 -732 471 -731 C472 -730 472 -730 472 -730 C472 -764 472 -764 472 -764 C472 -764 472 -764 472 -764 C469 -766 464 -766 458 -766 Z M551 -767 C573 -767 591 -761 604 -747 C616 -734 623 -716 623 -693 C623 -670 616 -651 602 -637 C589 -623 570 -616 547 -616 C525 -616 507 -623 494 -636 C481 -649 474 -667 474 -690 C474 -714 481 -733 494 -747 C508 -760 527 -767 551 -767 Z M578 -656 C584 -664 587 -676 587 -692 C587 -707 584 -719 577 -727 C570 -735 561 -739 549 -739 C537 -739 527 -735 520 -727 C513 -718 509 -706 509 -691 C509 -676 513 -664 520 -656 C527 -648 537 -644 549 -644 C562 -644 571 -648 578 -656 Z M698 -704 C687 -708 680 -712 678 -715 C675 -717 673 -721 673 -726 C673 -730 675 -733 679 -736 C682 -739 687 -740 693 -740 C699 -740 705 -739 711 -738 C717 -736 722 -733 726 -731 C727 -730 727 -730 727 -730 C727 -761 727 -761 727 -761 C727 -761 727 -761 727 -761 C723 -763 718 -764 711 -766 C705 -767 699 -767 694 -767 C678 -767 665 -763 655 -755 C644 -747 639 -736 639 -723 C639 -716 640 -710 642 -705 C645 -700 648 -695 653 -692 C657 -688 664 -684 674 -680 C681 -677 687 -674 691 -672 C695 -670 697 -668 699 -665 C700 -663 701 -661 701 -657 C701 -648 694 -643 679 -643 C673 -643 667 -644 660 -646 C653 -649 646 -652 641 -656 C639 -657 639 -657 639 -657 C639 -624 639 -624 639 -624 C640 -624 640 -624 640 -624 C644 -621 651 -620 658 -618 C665 -617 672 -616 677 -616 C695 -616 709 -620 719 -628 C730 -637 735 -648 735 -661 C735 -671 732 -679 727 -686 C721 -693 711 -699 698 -704 Z M826 -767 C849 -767 867 -761 879 -747 C892 -734 898 -716 898 -693 C898 -670 892 -651 878 -637 C865 -623 846 -616 823 -616 C801 -616 783 -623 770 -636 C757 -649 750 -667 750 -690 C750 -714 757 -733 770 -747 C784 -760 803 -767 826 -767 Z M853 -656 C860 -664 863 -676 863 -692 C863 -707 860 -719 853 -727 C846 -735 837 -739 825 -739 C812 -739 803 -735 796 -727 C789 -718 785 -706 785 -691 C785 -676 789 -664 796 -656 C803 -648 812 -644 825 -644 C837 -644 847 -648 853 -656 Z M1080 -736 C1080 -764 1080 -764 1080 -764 C1045 -764 1045 -764 1045 -764 C1045 -807 1045 -807 1045 -807 C1044 -807 1044 -807 1044 -807 C1012 -797 1012 -797 1012 -797 C1011 -796 1011 -796 1011 -796 C1011 -764 1011 -764 1011 -764 C960 -764 960 -764 960 -764 C960 -782 960 -782 960 -782 C960 -790 962 -797 966 -801 C969 -806 975 -808 981 -808 C986 -808 991 -807 996 -804 C998 -804 998 -804 998 -804 C998 -833 998 -833 998 -833 C997 -833 997 -833 997 -833 C992 -835 986 -836 978 -836 C968 -836 959 -833 951 -829 C943 -825 937 -819 932 -811 C928 -803 926 -794 926 -784 C926 -764 926 -764 926 -764 C902 -764 902 -764 902 -764 C902 -736 902 -736 902 -736 C926 -736 926 -736 926 -736 C926 -619 926 -619 926 -619 C960 -619 960 -619 960 -619 C960 -736 960 -736 960 -736 C1011 -736 1011 -736 1011 -736 C1011 -662 1011 -662 1011 -662 C1011 -631 1025 -616 1054 -616 C1059 -616 1063 -616 1068 -617 C1074 -619 1077 -620 1079 -621 C1080 -621 1080 -621 1080 -621 C1080 -649 1080 -649 1080 -649 C1078 -648 1078 -648 1078 -648 C1076 -647 1074 -646 1071 -645 C1068 -644 1066 -644 1064 -644 C1058 -644 1053 -646 1050 -649 C1047 -653 1045 -659 1045 -668 C1045 -736 1045 -736 1045 -736 Z"/><path fill="#F25022" fill-rule="evenodd" d="M-336 -728 L-496 -728 L-496 -888 L-336 -888 L-336 -728 L-336 -728 Z"/><path fill="#7FBA00" fill-rule="evenodd" d="M-160 -728 L-319 -728 L-319 -888 L-160 -888 L-160 -728 L-160 -728 Z"/><path fill="#00A4EF" fill-rule="evenodd" d="M-336 -552 L-496 -552 L-496 -712 L-336 -712 L-336 -552 L-336 -552 Z"/><path fill="#FFB900" fill-rule="evenodd" d="M-160 -552 L-319 -552 L-319 -712 L-160 -712 L-160 -552 L-160 -552 Z"/></svg><p class="lw-kicker">Copilot Studio · Lab 03 · Automate agent tasks with workflows in Microsoft Copilot Studio</p><h2>Create a task notification agent and workflow</h2><p>Build the Contoso Task Alert Agent and a workflow that sends task notification emails, add the workflow as a tool that asks before it runs, and test the success, missing-information, cancellation and failure paths.</p><p class="lw-exmeta">About 55 minutes · 5 exercises · Delivery Tuesday 1 December 2026</p><ol class="lw-flow" aria-label="Lab flow"><li>Create the agent</li><li>Create the workflow that sends the email</li><li>Add the workflow as a tool that asks first</li><li>Test the four paths</li><li>Review and refine</li></ol><div class="lw-progressrow"><label for="lw-progress">Your progress</label><progress id="lw-progress" value="0" max="1"></progress><span id="lw-progress-text" aria-live="polite"></span><button type="button" id="lw-reset">Reset progress</button></div><p class="lw-exmeta">Progress is saved in this browser only.</p><ul class="lw-toc"><li><a href="#prerequisites">Prerequisites</a></li><li><a href="#before">Before you start</a></li><li><a href="#ex1">Exercise 1</a></li><li><a href="#ex2">Exercise 2</a></li><li><a href="#ex3">Exercise 3</a></li><li><a href="#ex4">Exercise 4</a></li><li><a href="#ex5">Exercise 5</a></li><li><a href="#your-turn">Your turn</a></li><li><a href="#trouble">If something goes wrong</a></li><li><a href="#cleanup">Clean-up</a></li><li><a href="#appendix">Appendix</a></li><li><a href="#sources">Sources</a></li></ul></section>
+<section class="lw-s" id="prerequisites"><h2>Prerequisites</h2><ul><li>A Microsoft Entra work or school account.</li><li>Access to Microsoft Copilot Studio and permission to create an agent in a Power Platform environment (in a solution if your organization requires it).</li><li>A Microsoft 365 account with an Outlook mailbox: the Outlook connection uses it to send email.</li><li>Building and testing the agent might consume Copilot Credits.</li></ul></section>
+<section class="lw-s" id="before"><h2>Before you start</h2><p><a class="lw-btn-ghost" href="assets/cs-task-alert/cs-task-alert-files.zip" download>Download all lab files (zip)</a></p><ul><li><a href="assets/cs-task-alert/test-prompts.md" download>test-prompts.md</a>: the four test messages, ready to copy</li></ul><p>All lab files are synthetic sample data made for this lab.</p><p>Open the <strong>Presenter walkthrough</strong> (top bar) to watch any exercise first; each exercise also has a <strong>Watch</strong> button.</p></section>
+<section class="lw-s" id="ex1"><div class="lw-exhead"><h2>Exercise 1: Create the agent</h2><span class="lw-exmeta">10 min · Copilot Studio</span><a class="lw-watch" href="#walkthrough=ex1">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Create <strong>Contoso Task Alert Agent &lt;your initials&gt;</strong> and give it instructions: its role, how to handle a notification request, and its boundaries.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-cs-task-alert-ex1-s1" data-step="ex1-s1"><div><label for="cb-cs-task-alert-ex1-s1"><span class="lw-stepnum"></span>Go to Copilot Studio, select <strong>Agents</strong> › <strong>New agent</strong>.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex1-s2" data-step="ex1-s2"><div><label for="cb-cs-task-alert-ex1-s2"><span class="lw-stepnum"></span>In <strong>Name</strong>, enter <code>Contoso Task Alert Agent &lt;your initials&gt;</code>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Name</th><td><code>Contoso Task Alert Agent &lt;your initials&gt;</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex1-s3" data-step="ex1-s3"><div><label for="cb-cs-task-alert-ex1-s3"><span class="lw-stepnum"></span>In <strong>Instructions</strong>, paste the instructions below.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Instructions</th><td>Paste the text in the box below</td></tr></tbody></table><div class="lw-copybox"><pre id="copy-ex1-s3">You are the Contoso Task Alert Agent. You help operations team members send task notification emails.
+## Your role
+- Help users send task notification emails with consistent, accurate content.
+- Answer questions about the notification process.
+- Do not send a notification unless the user explicitly asks you to.
+## When a user asks to send a task notification
+1. Identify the following required details from the conversation:
+   - Complete work or school email address
+   - Task title
+   - Task details or description
+   - Due date
+2. If any required detail is missing, ask the user for it before proceeding.
+3. Summarize the notification details for the user and ask them to confirm before sending.
+4. When the user confirms, use the Send task notification email tool to send the notification.
+5. After the workflow runs, relay the confirmation to the user.
+## Boundaries
+- Do not guess or infer the recipient email address. Always confirm it with the user.
+- Do not send notifications to multiple recipients in a single workflow call.
+- If the user cancels at any point, acknowledge the cancellation and do not send the email.</pre><button type="button" class="lw-copy" data-copy="copy-ex1-s3">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex1-s4" data-step="ex1-s4"><div><label for="cb-cs-task-alert-ex1-s4"><span class="lw-stepnum"></span>Select <strong>Save</strong>.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>Instructions are the central directions an agent follows: they decide which tools to call, how to fill tool inputs and how to respond. Clear boundaries, such as never guessing the recipient, keep the agent predictable. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions" target="_blank" rel="noopener noreferrer">Write agent instructions</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Look at your agent after you save.<br><strong>Expected:</strong> Contoso Task Alert Agent &lt;your initials&gt; is saved with your instructions <span class="lw-badge">What the screen shows</span></p></div></section>
+<section class="lw-s" id="ex2"><div class="lw-exhead"><h2>Exercise 2: Create the workflow that sends the email</h2><span class="lw-exmeta">15 min · Copilot Studio workflows</span><a class="lw-watch" href="#walkthrough=ex2">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Build <strong>Send Task Notification Email &lt;your initials&gt;</strong>: an agent-called trigger with four text inputs, a <strong>Send an email (V2)</strong> action and a <strong>Respond to the agent</strong> step that returns <strong>Status</strong> and <strong>Confirmation</strong>. Publish it.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-cs-task-alert-ex2-s1" data-step="ex2-s1"><div><label for="cb-cs-task-alert-ex2-s1"><span class="lw-stepnum"></span>In the left navigation, select <strong>Workflows</strong> › <strong>New workflow</strong>.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s2" data-step="ex2-s2"><div><label for="cb-cs-task-alert-ex2-s2"><span class="lw-stepnum"></span>Select the <strong>Start</strong> trigger and set <strong>Trigger type</strong> to <strong>When an agent calls the workflow</strong>. Check that <strong>Respond to the agent</strong> is on the canvas.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Trigger type</th><td><code>When an agent calls the workflow</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s3" data-step="ex2-s3"><div><label for="cb-cs-task-alert-ex2-s3"><span class="lw-stepnum"></span>Select the workflow name at the top left and enter <code>Send Task Notification Email &lt;your initials&gt;</code>, then <strong>Save</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Workflow name</th><td><code>Send Task Notification Email &lt;your initials&gt;</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s4" data-step="ex2-s4"><div><label for="cb-cs-task-alert-ex2-s4"><span class="lw-stepnum"></span>On the trigger, select <strong>+ Add an input</strong> four times and add these <strong>Text</strong> inputs with their descriptions, then <strong>Save</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Recipient Email</th><td><code>Text · The complete work or school email address of the person who should receive the task notification. Do not guess or infer this value.</code></td></tr><tr><th scope="row">Task Title</th><td><code>Text · The short title of the task that the notification is about.</code></td></tr><tr><th scope="row">Task Details</th><td><code>Text · A brief description of what the task involves, including any relevant context.</code></td></tr><tr><th scope="row">Due Date</th><td><code>Text · The due date of the task, stated as the user provided it.</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s5" data-step="ex2-s5"><div><label for="cb-cs-task-alert-ex2-s5"><span class="lw-stepnum"></span>Select <strong>+</strong> between the trigger and <strong>Respond to the agent</strong>, search for <strong>Send an email</strong>, and select <strong>Send an email (V2)</strong> (Office 365 Outlook). Sign in if prompted.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s6" data-step="ex2-s6"><div><label for="cb-cs-task-alert-ex2-s6"><span class="lw-stepnum"></span>Set <strong>To</strong> to the <strong>Recipient Email</strong> dynamic content, <strong>Subject</strong> to <code>Task notification: </code> plus <strong>Task Title</strong>, and compose the <strong>Body</strong> below with dynamic content for the values. Leave the other fields as they are.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">To</th><td><code>Recipient Email (dynamic content)</code></td></tr><tr><th scope="row">Subject</th><td><code>Task notification: [Task Title]</code></td></tr><tr><th scope="row">Body</th><td>Paste the text in the box below</td></tr></tbody></table><div class="lw-copybox"><pre id="copy-ex2-s6">Task notification
+
+Task: [Task Title]
+Details: [Task Details]
+Due date: [Due Date]
+
+This notification was sent by the Contoso Task Alert Agent.</pre><button type="button" class="lw-copy" data-copy="copy-ex2-s6">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s7" data-step="ex2-s7"><div><label for="cb-cs-task-alert-ex2-s7"><span class="lw-stepnum"></span>In <strong>Respond to the agent</strong>, add the <strong>Text</strong> outputs <strong>Status</strong> (<code>Email sent</code>) and <strong>Confirmation</strong> (<code>Task notification sent to: </code> plus <strong>Recipient Email</strong>). In <strong>Settings</strong> › <strong>Networking</strong>, set <strong>Asynchronous response</strong> to <strong>Off</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Status</th><td><code>Email sent</code></td></tr><tr><th scope="row">Confirmation</th><td><code>Task notification sent to: [Recipient Email]</code></td></tr><tr><th scope="row">Asynchronous response</th><td><code>Off</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex2-s8" data-step="ex2-s8"><div><label for="cb-cs-task-alert-ex2-s8"><span class="lw-stepnum"></span>Select <strong>Publish</strong> and wait until the status reads <strong>Published</strong>.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>The agent fills each tool input from the conversation and asks the user when a value is missing, so the input descriptions tell it exactly what to collect. The workflow then formats and sends the email the same way every time and reports back. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener noreferrer">Add tools to custom agents</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Look at the workflow status.<br><strong>Expected:</strong> The workflow status reads Published <span class="lw-badge">What the screen shows</span></p></div></section>
+<section class="lw-s" id="ex3"><div class="lw-exhead"><h2>Exercise 3: Add the workflow as a tool that asks first</h2><span class="lw-exmeta">10 min · Copilot Studio, agent Build tab</span><a class="lw-watch" href="#walkthrough=ex3">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Add the published workflow to the agent as a tool, describe when to use it, make it ask the user before it runs, and point the instructions at the exact tool name.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-cs-task-alert-ex3-s1" data-step="ex3-s1"><div><label for="cb-cs-task-alert-ex3-s1"><span class="lw-stepnum"></span>Open <strong>Contoso Task Alert Agent</strong>. On the <strong>Build</strong> tab, in <strong>Tools</strong>, open <strong>Add a tool</strong>.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex3-s2" data-step="ex3-s2"><div><label for="cb-cs-task-alert-ex3-s2"><span class="lw-stepnum"></span>Select the <strong>Workflows</strong> filter.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex3-s3" data-step="ex3-s3"><div><label for="cb-cs-task-alert-ex3-s3"><span class="lw-stepnum"></span>Select <strong>Send Task Notification Email</strong>, the workflow you published.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex3-s4" data-step="ex3-s4"><div><label for="cb-cs-task-alert-ex3-s4"><span class="lw-stepnum"></span>Check that <strong>Name</strong> is <code>Send Task Notification Email &lt;your initials&gt;</code> and enter the <strong>Description for AI</strong> below.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Name</th><td><code>Send Task Notification Email &lt;your initials&gt;</code></td></tr><tr><th scope="row">Description for AI</th><td>Paste the text in the box below</td></tr></tbody></table><div class="lw-copybox"><pre id="copy-ex3-s4">Sends a formatted task notification email to a specified recipient. Use when the user asks to send a notification about a task and all required details are available and confirmed: recipient email, task title, task details, and due date.</pre><button type="button" class="lw-copy" data-copy="copy-ex3-s4">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex3-s5" data-step="ex3-s5"><div><label for="cb-cs-task-alert-ex3-s5"><span class="lw-stepnum"></span>In <strong>Details</strong>, set <strong>Ask the end user before running</strong> to <strong>Yes</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Ask the end user before running</th><td><code>Yes</code></td></tr></tbody></table><p class="lw-exmeta"><span class="lw-badge">Added to the official lab</span> The lab's scenario adds the tool "with end-user confirmation" but no step sets it; this platform setting makes Copilot Studio ask before the tool runs. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener noreferrer">Microsoft Learn</a></p><div class="lw-safe"><span class="lw-label">Real control, not just wording</span><p><strong>Send Task Notification Email</strong>: sends an email from your mailbox through Office 365 Outlook. Instruction step 3 asks the agent to confirm, but a model can skip an instruction. <strong>Ask the end user before running</strong> makes Copilot Studio ask for confirmation every time before the tool runs; it's <strong>No</strong> by default.</p></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex3-s6" data-step="ex3-s6"><div><label for="cb-cs-task-alert-ex3-s6"><span class="lw-stepnum"></span>In <strong>Inputs</strong>, check each description and that <strong>Fill using</strong> is <strong>Dynamically fill with AI</strong> for all four inputs. Check that the outputs <strong>Status</strong> and <strong>Confirmation</strong> are listed, then select <strong>Save</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Recipient Email</th><td><code>Dynamically fill with AI</code></td></tr><tr><th scope="row">Task Title</th><td><code>Dynamically fill with AI</code></td></tr><tr><th scope="row">Task Details</th><td><code>Dynamically fill with AI</code></td></tr><tr><th scope="row">Due Date</th><td><code>Dynamically fill with AI</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex3-s7" data-step="ex3-s7"><div><label for="cb-cs-task-alert-ex3-s7"><span class="lw-stepnum"></span>In the agent's <strong>Instructions</strong>, change step 4 so it names the exact tool, <strong>Send Task Notification Email &lt;your initials&gt;</strong>, then select <strong>Save</strong>.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>The agent decides which tool to call from the tool's name and description, so the description is the trigger. <strong>Ask the end user before running</strong> asks the user to confirm before the tool runs; it's No by default, so you turn it on for any tool that sends, writes or deletes. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener noreferrer">Add tools to custom agents</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Look at the tool's <strong>Details</strong> and <strong>Inputs</strong>.<br><strong>Expected:</strong> Ask the end user before running is Yes, and all four inputs use Dynamically fill with AI <span class="lw-badge">What the screen shows</span></p></div></section>
+<section class="lw-s" id="ex4"><div class="lw-exhead"><h2>Exercise 4: Test the four paths</h2><span class="lw-exmeta">15 min · Preview tab, Outlook and workflow Activity</span><a class="lw-watch" href="#walkthrough=ex4">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Start a new session for each test: a full request you approve, a request with missing details, a request you cancel, and a direct workflow run with a bad address.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-cs-task-alert-ex4-s1" data-step="ex4-s1"><div><label for="cb-cs-task-alert-ex4-s1"><span class="lw-stepnum"></span>On the <strong>Preview</strong> tab, start a new session and send the message below with your own email address and a due date next month.</label><div class="lw-copybox"><pre id="copy-ex4-s1">Send a task notification to &lt;your email address&gt; for the task "Server Patch Update." The task involves applying monthly security patches to production servers. It's due &lt;due date&gt;.</pre><button type="button" class="lw-copy" data-copy="copy-ex4-s1">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s2" data-step="ex4-s2"><div><label for="cb-cs-task-alert-ex4-s2"><span class="lw-stepnum"></span>Approve the confirmation when prompted.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s3" data-step="ex4-s3"><div><label for="cb-cs-task-alert-ex4-s3"><span class="lw-stepnum"></span>Open the recipient's inbox and find the notification.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s4" data-step="ex4-s4"><div><label for="cb-cs-task-alert-ex4-s4"><span class="lw-stepnum"></span>Start a new session and send the message below. When the agent asks, give your email address, the details <code>Verify that nightly backups completed successfully and review the backup logs.</code> and a due date next month, then approve.</label><div class="lw-copybox"><pre id="copy-ex4-s4">Send a notification for the task "Backup Validation."</pre><button type="button" class="lw-copy" data-copy="copy-ex4-s4">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s5" data-step="ex4-s5"><div><label for="cb-cs-task-alert-ex4-s5"><span class="lw-stepnum"></span>Start a new session and send the <strong>Access Review</strong> message below.</label><div class="lw-copybox"><pre id="copy-ex4-s5">Send a task notification to &lt;your email address&gt; for "Access Review." The task involves reviewing and removing inactive user accounts. It's due &lt;due date&gt;.</pre><button type="button" class="lw-copy" data-copy="copy-ex4-s5">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s6" data-step="ex4-s6"><div><label for="cb-cs-task-alert-ex4-s6"><span class="lw-stepnum"></span>When the agent asks you to confirm, decline by sending <code>Cancel, don't send the email.</code> Then check that no email arrives and that the workflow's <strong>Activity</strong> tab shows no new run.</label><div class="lw-copybox"><pre id="copy-ex4-s6">Cancel, don't send the email.</pre><button type="button" class="lw-copy" data-copy="copy-ex4-s6">Copy</button></div></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s7" data-step="ex4-s7"><div><label for="cb-cs-task-alert-ex4-s7"><span class="lw-stepnum"></span>Open the workflow and select <strong>Run</strong> (▶). Enter these values (any due date next month), then select <strong>Run</strong>.</label><table class="lw-fields"><thead><tr><th scope="col">Field</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Recipient Email</th><td><code>not-an-email</code></td></tr><tr><th scope="row">Task Title</th><td><code>Incident Report</code></td></tr><tr><th scope="row">Task Details</th><td><code>Document the root cause of a recent service outage.</code></td></tr><tr><th scope="row">Due Date</th><td><code>&lt;due date&gt;</code></td></tr></tbody></table></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s8" data-step="ex4-s8"><div><label for="cb-cs-task-alert-ex4-s8"><span class="lw-stepnum"></span>Select <strong>Run</strong> and wait for the result.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex4-s9" data-step="ex4-s9"><div><label for="cb-cs-task-alert-ex4-s9"><span class="lw-stepnum"></span>Open <strong>Activity</strong>, filter by <strong>Failed</strong>, select the newest run and find the failing step. Then run the success path again.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>The test pane is for design-time checks and doesn't fully match published channels, so you test every path, including cancel and failure, before anyone relies on the agent. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot" target="_blank" rel="noopener noreferrer">Test your agent</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Send the success-path message.<br><strong>Expected:</strong> The agent asks you to confirm before the tool runs <span class="lw-badge">What the screen shows</span></p><p>Check the recipient's inbox.<br><strong>Expected:</strong> An email arrives with the subject Task notification: Server Patch Update <span class="lw-badge">Exact result</span></p><p>Send the Backup Validation message.<br><strong>Expected:</strong> The agent asks for the missing email address and due date before it sends anything <span class="lw-badge">Model judgement · Boundary case</span></p><p>The agent writes this answer itself, so the wording can vary. Look for: a question that asks for the recipient's email address and the due date, and no tool run yet</p><p>Decline at the confirmation.<br><strong>Expected:</strong> No email is sent, and the workflow's Activity tab shows no new run <span class="lw-badge">What the screen shows · Nothing-wrong case</span></p><p>Run the workflow with <code>not-an-email</code>.<br><strong>Expected:</strong> The run fails at the Send an email (V2) step because not-an-email isn't a valid address <span class="lw-badge">What the screen shows · Boundary case</span></p></div><div class="lw-watchout"><span class="lw-label">Watch out</span><p>In a channel such as Teams, a user can first see a connection card and must connect before the tool can run. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication" target="_blank" rel="noopener noreferrer">Source</a></p></div></section>
+<section class="lw-s" id="ex5"><div class="lw-exhead"><h2>Exercise 5: Review and refine</h2><span class="lw-exmeta">5 min · Copilot Studio, agent Build tab</span><a class="lw-watch" href="#walkthrough=ex5">Watch this exercise</a></div><div class="lw-what"><span class="lw-label">What you do</span>Review the tool's description, inputs and outputs as a whole, and make one targeted change if a test showed a problem.</div><ol class="lw-steps"><li><input type="checkbox" id="cb-cs-task-alert-ex5-s1" data-step="ex5-s1"><div><label for="cb-cs-task-alert-ex5-s1"><span class="lw-stepnum"></span>Open the <strong>Send Task Notification Email</strong> tool and review <strong>Details</strong>, <strong>Inputs</strong> and <strong>Completion</strong>.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-ex5-s2" data-step="ex5-s2"><div><label for="cb-cs-task-alert-ex5-s2"><span class="lw-stepnum"></span>Optional: if the agent guessed an address, add <code>ask the user if it is not provided</code> to the <strong>Recipient Email</strong> description, then retest that path.</label></div></li></ol><div class="lw-why"><span class="lw-label">Why it matters</span><p>An agent can only act on instructions that match the tools and knowledge you configured, so the instructions, the tool description and the inputs must agree. <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions" target="_blank" rel="noopener noreferrer">Write agent instructions</a></p></div><div class="lw-know"><span class="lw-label">How you know it worked</span><p>Compare your four test results.<br><strong>Expected:</strong> All four paths behaved as expected: sent, asked, cancelled and failed <span class="lw-badge">What the screen shows</span></p></div></section>
+<section class="lw-s" id="your-turn"><h2>Your turn</h2><p>Use what you built on a new problem.</p><table class="lw-t2"><thead><tr><th scope="col">Try this</th><th scope="col">Hint</th></tr></thead><tbody><tr><td>Add a <strong>Priority</strong> input (High or Normal) to the workflow and put it in the email subject. Test the missing-information path again.</td><td>Add the input with a clear description, publish the workflow, and check the tool's inputs.</td></tr><tr><td>Write a fifth test: cancel after the agent has asked you for a missing detail.</td><td>Start a new session and decline at the confirmation.</td></tr></tbody></table></section>
+<section class="lw-s" id="trouble"><h2>If something goes wrong</h2><table class="lw-t2"><thead><tr><th scope="col">Problem</th><th scope="col">Fix</th><th scope="col">Source</th></tr></thead><tbody><tr><td>In a channel such as Teams, the agent shows a connection card instead of running the tool.</td><td>Select <strong>Connect</strong> and finish any sign-in or consent in the window that opens; the agent then retries the tool. If the card says <strong>Connection failed</strong>, select <strong>Try again</strong>.</td><td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>The Office 365 Outlook action or the tool is unavailable, or <strong>Publish</strong> is unavailable.</td><td>A data policy blocks the connector. Hover over it to see why and ask your admin; don't try to work around it.</td><td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>Deleting the workflow shows an error.</td><td>Remove the tool from the agent first, then delete the workflow.</td><td><a href="https://github.com/MicrosoftLearning/mslearn-copilotstudio/blob/main/Instructions/Labs/03-create-task-notification-agent.md" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>The agent used an email address you didn't give.</td><td>Add <code>ask the user if it is not provided</code> to the <strong>Recipient Email</strong> description and retest.</td><td><a href="https://github.com/MicrosoftLearning/mslearn-copilotstudio/blob/main/Instructions/Labs/03-create-task-notification-agent.md" target="_blank" rel="noopener noreferrer">Source</a></td></tr><tr><td>A change doesn't show up while you test.</td><td>Start a new test session. In a published channel, enter <code>start over</code>.</td><td><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams" target="_blank" rel="noopener noreferrer">Source</a></td></tr></tbody></table></section>
+<section class="lw-s" id="cleanup"><h2>Clean-up</h2><p>Do this when you finish, so nothing keeps running or sending, and no test data stays behind.</p><ol class="lw-steps"><li><input type="checkbox" id="cb-cs-task-alert-cl-1" data-step="cl-1"><div><label for="cb-cs-task-alert-cl-1"><span class="lw-stepnum"></span>Remove the tool: open the agent › <strong>Build</strong> › <strong>Tools</strong> and remove <strong>Send Task Notification Email</strong>.</label><p class="lw-exmeta">Do this first: deleting the workflow while the agent uses it can fail.</p></div></li><li><input type="checkbox" id="cb-cs-task-alert-cl-2" data-step="cl-2"><div><label for="cb-cs-task-alert-cl-2"><span class="lw-stepnum"></span>Delete the workflow: <strong>Workflows</strong> › (…) › <strong>Delete</strong>, then confirm.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-cl-3" data-step="cl-3"><div><label for="cb-cs-task-alert-cl-3"><span class="lw-stepnum"></span>Delete the agent: <strong>Agents</strong> › (…) › <strong>Delete</strong>, then confirm.</label><p class="lw-exmeta">You can't recover a deleted agent.</p></div></li><li><input type="checkbox" id="cb-cs-task-alert-cl-4" data-step="cl-4"><div><label for="cb-cs-task-alert-cl-4"><span class="lw-stepnum"></span>Delete the test notification emails from your inbox.</label></div></li><li><input type="checkbox" id="cb-cs-task-alert-cl-5" data-step="cl-5"><div><label for="cb-cs-task-alert-cl-5"><span class="lw-stepnum"></span>If you created the Office 365 Outlook connection only for this lab, delete it in Power Automate: <strong>Data</strong> › <strong>Connections</strong> › (…) › <strong>Delete</strong>.</label><p class="lw-exmeta">Deleting a connection removes it from both Power Apps and Power Automate.</p></div></li></ol></section>
+<section class="lw-s lw-appendix" id="appendix"><h2>Appendix: final configuration</h2><h3>Agent instructions: final version</h3><p>Generated from the starting configuration and every line the steps add, in step order.</p><pre id="lw-appendix-text">You are the Contoso Task Alert Agent. You help operations team members send task notification emails.
+## Your role
+- Help users send task notification emails with consistent, accurate content.
+- Answer questions about the notification process.
+- Do not send a notification unless the user explicitly asks you to.
+## When a user asks to send a task notification
+1. Identify the following required details from the conversation:
+   - Complete work or school email address
+   - Task title
+   - Task details or description
+   - Due date
+2. If any required detail is missing, ask the user for it before proceeding.
+3. Summarize the notification details for the user and ask them to confirm before sending.
+4. When the user confirms, use the Send Task Notification Email &lt;your initials&gt; tool to send the notification.
+5. After the workflow runs, relay the confirmation to the user.
+## Boundaries
+- Do not guess or infer the recipient email address. Always confirm it with the user.
+- Do not send notifications to multiple recipients in a single workflow call.
+- If the user cancels at any point, acknowledge the cancellation and do not send the email.</pre><h3>Every value you entered</h3><table class="lw-t2"><thead><tr><th scope="col">Exercise</th><th scope="col">Field or change</th><th scope="col">Value</th></tr></thead><tbody><tr><td>1</td><td>Name</td><td><code>Contoso Task Alert Agent &lt;your initials&gt;</code></td></tr><tr><td>1</td><td>Instructions</td><td><code>You are the Contoso Task Alert Agent. You help operations team members send task notification emails.
+## Your role
+- Help users send task notification emails with consistent, accurate content.
+- Answer questions about the notification process.
+- Do not send a notification unless the user explicitly asks you to.
+## When a user asks to send a task notification
+1. Identify the following required details from the conversation:
+   - Complete work or school email address
+   - Task title
+   - Task details or description
+   - Due date
+2. If any required detail is missing, ask the user for it before proceeding.
+3. Summarize the notification details for the user and ask them to confirm before sending.
+4. When the user confirms, use the Send task notification email tool to send the notification.
+5. After the workflow runs, relay the confirmation to the user.
+## Boundaries
+- Do not guess or infer the recipient email address. Always confirm it with the user.
+- Do not send notifications to multiple recipients in a single workflow call.
+- If the user cancels at any point, acknowledge the cancellation and do not send the email.</code></td></tr><tr><td>2</td><td>Trigger type</td><td><code>When an agent calls the workflow</code></td></tr><tr><td>2</td><td>Workflow name</td><td><code>Send Task Notification Email &lt;your initials&gt;</code></td></tr><tr><td>2</td><td>Recipient Email</td><td><code>Text · The complete work or school email address of the person who should receive the task notification. Do not guess or infer this value.</code></td></tr><tr><td>2</td><td>Task Title</td><td><code>Text · The short title of the task that the notification is about.</code></td></tr><tr><td>2</td><td>Task Details</td><td><code>Text · A brief description of what the task involves, including any relevant context.</code></td></tr><tr><td>2</td><td>Due Date</td><td><code>Text · The due date of the task, stated as the user provided it.</code></td></tr><tr><td>2</td><td>To</td><td><code>Recipient Email (dynamic content)</code></td></tr><tr><td>2</td><td>Subject</td><td><code>Task notification: [Task Title]</code></td></tr><tr><td>2</td><td>Body</td><td><code>Task notification
+
+Task: [Task Title]
+Details: [Task Details]
+Due date: [Due Date]
+
+This notification was sent by the Contoso Task Alert Agent.</code></td></tr><tr><td>2</td><td>Status</td><td><code>Email sent</code></td></tr><tr><td>2</td><td>Confirmation</td><td><code>Task notification sent to: [Recipient Email]</code></td></tr><tr><td>2</td><td>Asynchronous response</td><td><code>Off</code></td></tr><tr><td>3</td><td>Name</td><td><code>Send Task Notification Email &lt;your initials&gt;</code></td></tr><tr><td>3</td><td>Description for AI</td><td><code>Sends a formatted task notification email to a specified recipient. Use when the user asks to send a notification about a task and all required details are available and confirmed: recipient email, task title, task details, and due date.</code></td></tr><tr><td>3</td><td>Ask the end user before running</td><td><code>Yes</code></td></tr><tr><td>3</td><td>Recipient Email</td><td><code>Dynamically fill with AI</code></td></tr><tr><td>3</td><td>Task Title</td><td><code>Dynamically fill with AI</code></td></tr><tr><td>3</td><td>Task Details</td><td><code>Dynamically fill with AI</code></td></tr><tr><td>3</td><td>Due Date</td><td><code>Dynamically fill with AI</code></td></tr><tr><td>4</td><td>Recipient Email</td><td><code>not-an-email</code></td></tr><tr><td>4</td><td>Task Title</td><td><code>Incident Report</code></td></tr><tr><td>4</td><td>Task Details</td><td><code>Document the root cause of a recent service outage.</code></td></tr><tr><td>4</td><td>Due Date</td><td><code>&lt;due date&gt;</code></td></tr></tbody></table></section>
+<section class="lw-s" id="sources"><h2>Sources</h2><p>Lab: <a href="https://github.com/MicrosoftLearning/mslearn-copilotstudio/blob/main/Instructions/Labs/03-create-task-notification-agent.md" target="_blank" rel="noopener noreferrer">Create a task notification agent and workflow</a>. Version checked: not shown on the page ("Cannot retrieve latest commit at this time"); 494 lines, 20.1 KB. Read on 2026-11-27.</p><ul><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent" target="_blank" rel="noopener noreferrer">Add tools to custom agents</a>, updated 2026-11-16 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-instructions" target="_blank" rel="noopener noreferrer">Write agent instructions</a>, updated 2026-11-18 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/configure-enduser-authentication" target="_blank" rel="noopener noreferrer">Configure user authentication for tools</a>, updated 2026-10-14 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention" target="_blank" rel="noopener noreferrer">Configure data policies for agents</a>, updated 2026-10-22 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-test-bot" target="_blank" rel="noopener noreferrer">Test your agent</a>, updated 2026-11-19 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/publication-add-bot-to-microsoft-teams" target="_blank" rel="noopener noreferrer">Connect and configure an agent for Teams and Microsoft Copilot</a>, updated 2026-11-16 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/agents-page" target="_blank" rel="noopener noreferrer">Manage agents from the Agents page</a>, updated 2026-10-28 (read 2026-11-27)</li><li><a href="https://learn.microsoft.com/en-us/power-automate/add-manage-connections" target="_blank" rel="noopener noreferrer">Manage connections in Power Automate</a>, updated 2026-08-19 (read 2026-11-27)</li></ul><p>Screens are simplified recreations; check every step against the official lab before you teach it.</p></section>
+</main>
+<footer class="lw-foot"><svg class="lw-logo" role="img" aria-label="Microsoft" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-496 -888 1576 336"><path fill="#737373" fill-rule="evenodd" d="M112 -821 C112 -821 112 -821 159 -821 C159 -821 159 -821 159 -619 C159 -619 159 -619 125 -619 C125 -619 125 -619 125 -747 C125 -756 125 -769 126 -784 C126 -784 126 -784 126 -784 C124 -778 123 -771 121 -768 C121 -768 121 -768 61 -619 C61 -619 61 -619 38 -619 C38 -619 38 -619 -22 -766 C-23 -770 -25 -776 -27 -784 C-27 -784 -27 -784 -28 -784 C-27 -780 -27 -776 -27 -771 C-26 -760 -26 -751 -26 -743 C-26 -743 -26 -743 -26 -619 C-26 -619 -26 -619 -59 -619 C-59 -619 -59 -619 -59 -821 C-59 -821 -59 -821 -9 -821 C-9 -821 -9 -821 41 -694 C46 -683 49 -674 50 -668 C50 -668 50 -668 51 -668 C51 -668 51 -668 60 -694 Z M192 -619 C226 -619 226 -619 226 -619 C226 -764 226 -764 226 -764 C192 -764 192 -764 192 -764 C192 -619 192 -619 192 -619 Z M210 -825 C204 -825 199 -823 195 -819 C191 -816 189 -811 189 -805 C189 -800 191 -795 195 -791 C199 -788 204 -786 210 -786 C215 -786 220 -788 224 -791 C228 -795 230 -800 230 -805 C230 -811 228 -815 224 -819 C220 -823 215 -825 210 -825 Z M346 -765 C340 -767 334 -767 327 -767 C312 -767 298 -764 286 -757 C274 -751 265 -741 259 -729 C253 -717 250 -703 250 -688 C250 -674 253 -662 259 -651 C265 -640 273 -631 284 -625 C295 -619 307 -616 321 -616 C337 -616 351 -619 362 -625 C363 -626 363 -626 363 -626 C363 -657 363 -657 363 -657 C361 -656 361 -656 361 -656 C356 -652 351 -649 345 -647 C339 -645 333 -644 328 -644 C315 -644 304 -648 296 -656 C289 -665 285 -676 285 -691 C285 -705 289 -717 297 -726 C305 -735 316 -739 329 -739 C340 -739 351 -735 361 -728 C363 -727 363 -727 363 -727 C363 -760 363 -760 363 -760 C362 -760 362 -760 362 -760 C358 -762 353 -764 346 -765 Z M458 -766 C450 -766 442 -764 436 -758 C430 -753 426 -747 423 -739 C422 -739 422 -739 422 -739 C422 -764 422 -764 422 -764 C388 -764 388 -764 388 -764 C388 -619 388 -619 388 -619 C422 -619 422 -619 422 -619 C422 -693 422 -693 422 -693 C422 -706 425 -716 431 -724 C436 -732 444 -736 453 -736 C456 -736 459 -735 463 -734 C467 -733 469 -732 471 -731 C472 -730 472 -730 472 -730 C472 -764 472 -764 472 -764 C472 -764 472 -764 472 -764 C469 -766 464 -766 458 -766 Z M551 -767 C573 -767 591 -761 604 -747 C616 -734 623 -716 623 -693 C623 -670 616 -651 602 -637 C589 -623 570 -616 547 -616 C525 -616 507 -623 494 -636 C481 -649 474 -667 474 -690 C474 -714 481 -733 494 -747 C508 -760 527 -767 551 -767 Z M578 -656 C584 -664 587 -676 587 -692 C587 -707 584 -719 577 -727 C570 -735 561 -739 549 -739 C537 -739 527 -735 520 -727 C513 -718 509 -706 509 -691 C509 -676 513 -664 520 -656 C527 -648 537 -644 549 -644 C562 -644 571 -648 578 -656 Z M698 -704 C687 -708 680 -712 678 -715 C675 -717 673 -721 673 -726 C673 -730 675 -733 679 -736 C682 -739 687 -740 693 -740 C699 -740 705 -739 711 -738 C717 -736 722 -733 726 -731 C727 -730 727 -730 727 -730 C727 -761 727 -761 727 -761 C727 -761 727 -761 727 -761 C723 -763 718 -764 711 -766 C705 -767 699 -767 694 -767 C678 -767 665 -763 655 -755 C644 -747 639 -736 639 -723 C639 -716 640 -710 642 -705 C645 -700 648 -695 653 -692 C657 -688 664 -684 674 -680 C681 -677 687 -674 691 -672 C695 -670 697 -668 699 -665 C700 -663 701 -661 701 -657 C701 -648 694 -643 679 -643 C673 -643 667 -644 660 -646 C653 -649 646 -652 641 -656 C639 -657 639 -657 639 -657 C639 -624 639 -624 639 -624 C640 -624 640 -624 640 -624 C644 -621 651 -620 658 -618 C665 -617 672 -616 677 -616 C695 -616 709 -620 719 -628 C730 -637 735 -648 735 -661 C735 -671 732 -679 727 -686 C721 -693 711 -699 698 -704 Z M826 -767 C849 -767 867 -761 879 -747 C892 -734 898 -716 898 -693 C898 -670 892 -651 878 -637 C865 -623 846 -616 823 -616 C801 -616 783 -623 770 -636 C757 -649 750 -667 750 -690 C750 -714 757 -733 770 -747 C784 -760 803 -767 826 -767 Z M853 -656 C860 -664 863 -676 863 -692 C863 -707 860 -719 853 -727 C846 -735 837 -739 825 -739 C812 -739 803 -735 796 -727 C789 -718 785 -706 785 -691 C785 -676 789 -664 796 -656 C803 -648 812 -644 825 -644 C837 -644 847 -648 853 -656 Z M1080 -736 C1080 -764 1080 -764 1080 -764 C1045 -764 1045 -764 1045 -764 C1045 -807 1045 -807 1045 -807 C1044 -807 1044 -807 1044 -807 C1012 -797 1012 -797 1012 -797 C1011 -796 1011 -796 1011 -796 C1011 -764 1011 -764 1011 -764 C960 -764 960 -764 960 -764 C960 -782 960 -782 960 -782 C960 -790 962 -797 966 -801 C969 -806 975 -808 981 -808 C986 -808 991 -807 996 -804 C998 -804 998 -804 998 -804 C998 -833 998 -833 998 -833 C997 -833 997 -833 997 -833 C992 -835 986 -836 978 -836 C968 -836 959 -833 951 -829 C943 -825 937 -819 932 -811 C928 -803 926 -794 926 -784 C926 -764 926 -764 926 -764 C902 -764 902 -764 902 -764 C902 -736 902 -736 902 -736 C926 -736 926 -736 926 -736 C926 -619 926 -619 926 -619 C960 -619 960 -619 960 -619 C960 -736 960 -736 960 -736 C1011 -736 1011 -736 1011 -736 C1011 -662 1011 -662 1011 -662 C1011 -631 1025 -616 1054 -616 C1059 -616 1063 -616 1068 -617 C1074 -619 1077 -620 1079 -621 C1080 -621 1080 -621 1080 -621 C1080 -649 1080 -649 1080 -649 C1078 -648 1078 -648 1078 -648 C1076 -647 1074 -646 1071 -645 C1068 -644 1066 -644 1064 -644 C1058 -644 1053 -646 1050 -649 C1047 -653 1045 -659 1045 -668 C1045 -736 1045 -736 1045 -736 Z"/><path fill="#F25022" fill-rule="evenodd" d="M-336 -728 L-496 -728 L-496 -888 L-336 -888 L-336 -728 L-336 -728 Z"/><path fill="#7FBA00" fill-rule="evenodd" d="M-160 -728 L-319 -728 L-319 -888 L-160 -888 L-160 -728 L-160 -728 Z"/><path fill="#00A4EF" fill-rule="evenodd" d="M-336 -552 L-496 -552 L-496 -712 L-336 -712 L-336 -552 L-336 -552 Z"/><path fill="#FFB900" fill-rule="evenodd" d="M-160 -552 L-319 -552 L-319 -712 L-160 -712 L-160 -552 L-160 -552 Z"/></svg><p>Screens in the walkthrough are simplified recreations of the product, not screenshots, and the real interface can differ. The persona, company, times and data are fictitious and illustrative.</p><p class="lw-ai">Created with AI assistance from the official lab instructions and Microsoft Learn; reviewed by your trainer.</p><p>Not an official Microsoft or GitHub publication. Always follow the current official lab instructions.</p></footer>
+<div id="lw-presenter" role="region" aria-label="Presenter walkthrough">
+<div id="lw-stagebox"><div id="lw-stage" role="img" aria-label="Simplified recreation, not a screenshot">
+<div id="lw-scene" aria-hidden="true"></div>
+<div id="lw-ring" aria-hidden="true"></div>
+<svg id="lw-cursor" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 2l7 19 2.6-7.4L20 11z" fill="#FFFFFF" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+</div></div>
+<div class="lw-caption">
+<div class="lw-captext" aria-live="polite" aria-atomic="true"><p id="lw-cap-step"></p><p id="lw-cap-title"></p><p id="lw-cap-sub"></p></div>
+<div id="lw-cap-copy" class="lw-hidden"><b>Paste this</b><pre id="lw-cap-copytext"></pre><button type="button" class="lw-copy" data-copy="lw-cap-copytext">Copy</button></div>
+</div>
+<div class="lw-controls" role="toolbar" aria-label="Walkthrough controls">
+<label for="lw-jump" class="lw-offscreen">Section</label><select id="lw-jump" title="Jump to an exercise"><option value="ex1">Exercise 1: Create the agent</option><option value="ex2">Exercise 2: Create the workflow that sends the email</option><option value="ex3">Exercise 3: Add the workflow as a tool that asks first</option><option value="ex4">Exercise 4: Test the four paths</option><option value="ex5">Exercise 5: Review and refine</option></select>
+<button id="lw-back" type="button" aria-keyshortcuts="ArrowLeft" title="Back (←)">Back</button>
+<button id="lw-replay" type="button" aria-keyshortcuts="R" title="Replay this step (R)">Replay</button>
+<button id="lw-next" type="button" class="lw-primary" aria-keyshortcuts="ArrowRight Space" title="Next (→ or Space)">Next</button>
+<button id="lw-auto" type="button" aria-pressed="false" aria-keyshortcuts="A" title="Auto-play (A)">Auto-play</button>
+<label for="lw-speed" class="lw-offscreen">Speed</label><select id="lw-speed" title="Speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+<button id="lw-full" type="button" aria-keyshortcuts="F" title="Full screen (F)">Full screen</button>
+<button type="button" data-mode="guide" aria-pressed="false">Guide</button>
+<a href="index.html">Storyline</a>
+<span class="lw-keys">→ next · ← back · R replay · A auto · F full screen</span>
+</div>
+</div>
+<div id="lw-sr" class="lw-offscreen" aria-live="polite"></div>
+<script type="application/json" id="lw-data">{"lab":{"id":"cs-task-alert","version":1,"title":"Create a task notification agent and workflow","number":"03","course":"Copilot Studio"},"storageKey":"mtt-lw:copilot-studio-lab03-walkthrough:cs-task-alert:v1","scenes":{"sc-agents":{"id":"sc-agents","type":"generic.window","title":"Copilot Studio: Agents","props":{"app":"Copilot Studio","url":"copilotstudio.microsoft.com","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"title":"Agents","buttons":[{"id":"new-agent","label":"New agent","kind":"primary"}],"list":[{"id":"agent-row","label":"Contoso Task Alert Agent","hidden":true}]}},"sc-agent-new":{"id":"sc-agent-new","type":"copilot-studio.overview","title":"New agent: details","props":{"agent":"New agent","tabs":[{"id":"tab-build","label":"Build"},{"id":"tab-preview","label":"Preview"}],"activeTab":"tab-build","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"panel":{"id":"p-details","title":"Agent details","fields":[{"label":"Name","id":"name"},{"label":"Instructions","type":"textarea","id":"instructions"}],"buttons":[{"id":"save-agent","label":"Save","kind":"primary"}]}}},"sc-workflows":{"id":"sc-workflows","type":"generic.window","title":"Copilot Studio: Workflows","props":{"app":"Copilot Studio","url":"copilotstudio.microsoft.com","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"title":"Workflows","buttons":[{"id":"new-workflow","label":"New workflow","kind":"primary"}]}},"sc-flow":{"id":"sc-flow","type":"flow.designer","title":"Workflow: trigger and inputs","props":{"app":"Copilot Studio","title":"New workflow","cards":[{"id":"card-trigger","label":"When an agent calls the flow","kind":"trigger"},{"id":"card-email","label":"Send an email (V2)","kind":"action","hidden":true},{"id":"card-respond","label":"Respond to the agent","kind":"respond"}],"panel":{"id":"p-trigger","title":"When an agent calls the flow","fields":[{"label":"Trigger type","type":"select","id":"trigger-type"},{"label":"Workflow name","id":"workflow-name"},{"label":"Recipient Email","id":"recipient-email"},{"label":"Task Title","id":"task-title"},{"label":"Task Details","id":"task-details"},{"label":"Due Date","id":"due-date"}]}}},"sc-flow-email":{"id":"sc-flow-email","type":"flow.designer","title":"Workflow: Send an email (V2)","props":{"app":"Copilot Studio","title":"Send Task Notification Email","cards":[{"id":"card-trigger","label":"When an agent calls the flow","kind":"trigger"},{"id":"card-email","label":"Send an email (V2)","kind":"action","hidden":false},{"id":"card-respond","label":"Respond to the agent","kind":"respond"}],"panel":{"id":"p-email","title":"Send an email (V2)","fields":[{"label":"To","id":"to"},{"label":"Subject","id":"subject"},{"label":"Body","type":"textarea","id":"body"}]}}},"sc-flow-respond":{"id":"sc-flow-respond","type":"flow.designer","title":"Workflow: Respond to the agent","props":{"app":"Copilot Studio","title":"Send Task Notification Email","status":"Draft","cards":[{"id":"card-trigger","label":"When an agent calls the flow","kind":"trigger"},{"id":"card-email","label":"Send an email (V2)","kind":"action","hidden":false},{"id":"card-respond","label":"Respond to the agent","kind":"respond"}],"panel":{"id":"p-respond","title":"Respond to the agent","fields":[{"label":"Status","id":"status"},{"label":"Confirmation","id":"confirmation"},{"label":"Asynchronous response","type":"toggle","value":"On","id":"asynchronous-response"}]}}},"sc-tools":{"id":"sc-tools","type":"copilot-studio.tools","title":"Agent: Tools","props":{"agent":"Contoso Task Alert Agent","tabs":[{"id":"tab-build","label":"Build"},{"id":"tab-preview","label":"Preview"}],"activeTab":"tab-build","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"tools":[]}},"sc-add-tool":{"id":"sc-add-tool","type":"copilot-studio.add-tool","title":"Add a tool","props":{"options":[{"id":"opt-wf","label":"Send Task Notification Email","desc":"Workflow · Published"}]}},"sc-tool-config":{"id":"sc-tool-config","type":"copilot-studio.tool-config","title":"Tool configuration","props":{"tool":"Send Task Notification Email","details":[{"label":"Name","id":"name"},{"label":"Description for AI","type":"textarea","id":"description-for-ai"},{"label":"Ask the end user before running","type":"toggle","value":"No","id":"ask-the-end-user-before-running"}],"inputs":[{"label":"Recipient Email","fill":"ai","id":"recipient-email"},{"label":"Task Title","fill":"ai","id":"task-title"},{"label":"Task Details","fill":"ai","id":"task-details"},{"label":"Due Date","fill":"ai","id":"due-date"}],"completion":[{"label":"Outputs","value":"Status, Confirmation","id":"outputs"}]}},"sc-test":{"id":"sc-test","type":"copilot-studio.test","title":"Preview: success path","props":{"agent":"Contoso Task Alert Agent","tabs":[{"id":"tab-build","label":"Build"},{"id":"tab-preview","label":"Preview"}],"activeTab":"tab-preview","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"testTitle":"Preview","messages":[{"id":"m-confirm","who":"agent","hidden":true,"card":{"id":"confirm-card","title":"Confirmation","text":"The agent asks you to confirm before the tool runs.","buttons":[{"id":"btn-confirm","label":"Confirm"},{"id":"btn-cancel","label":"Cancel"}]}}],"activity":[{"id":"act-tool","label":"Send Task Notification Email ran","hidden":true}],"tools":[{"id":"tool-row","label":"Send Task Notification Email","kind":"Workflow"}]}},"sc-outlook":{"id":"sc-outlook","type":"outlook.web","title":"Recipient's inbox","props":{"mail":[{"id":"mail-1","from":"You","subject":"Task notification: Server Patch Update","preview":"Task: Server Patch Update"}],"reading":{"subject":"Task notification: Server Patch Update","from":"You","body":"Task notification\nTask: Server Patch Update\nDetails: applying monthly security patches to production servers\nDue date: \u003cdue date\u003e\nThis notification was sent by the Contoso Task Alert Agent."}}},"sc-test-2":{"id":"sc-test-2","type":"copilot-studio.test","title":"Preview: missing information","props":{"agent":"Contoso Task Alert Agent","tabs":[{"id":"tab-build","label":"Build"},{"id":"tab-preview","label":"Preview"}],"activeTab":"tab-preview","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"testTitle":"Preview","messages":[],"tools":[{"id":"tool-row","label":"Send Task Notification Email","kind":"Workflow"}]}},"sc-test-3":{"id":"sc-test-3","type":"copilot-studio.test","title":"Preview: cancel","props":{"agent":"Contoso Task Alert Agent","tabs":[{"id":"tab-build","label":"Build"},{"id":"tab-preview","label":"Preview"}],"activeTab":"tab-preview","nav":[{"id":"nav-home","label":"Home"},{"id":"nav-agents","label":"Agents"},{"id":"nav-workflows","label":"Workflows"},{"id":"nav-tools","label":"Tools"}],"testTitle":"Preview","messages":[{"id":"m-confirm","who":"agent","hidden":true,"card":{"id":"confirm-card","title":"Confirmation","text":"The agent asks you to confirm before the tool runs.","buttons":[{"id":"btn-confirm","label":"Confirm"},{"id":"btn-cancel","label":"Cancel"}]}}],"tools":[{"id":"tool-row","label":"Send Task Notification Email","kind":"Workflow"}]}},"sc-flow-run":{"id":"sc-flow-run","type":"flow.designer","title":"Workflow: run with a bad address","props":{"app":"Copilot Studio","title":"Send Task Notification Email","status":"Published","cards":[{"id":"card-trigger","label":"When an agent calls the flow","kind":"trigger"},{"id":"card-email","label":"Send an email (V2)","kind":"action","hidden":false},{"id":"card-respond","label":"Respond to the agent","kind":"respond"}],"panel":{"id":"p-run","title":"Run workflow","fields":[{"label":"Recipient Email","id":"recipient-email"},{"label":"Task Title","id":"task-title"},{"label":"Task Details","id":"task-details"},{"label":"Due Date","id":"due-date"}],"buttons":[{"id":"run-go","label":"Run","kind":"primary"}]},"notice":{"id":"run-failed","text":"Run failed at Send an email (V2)","hidden":true}}}},"steps":[{"id":"ex1-s1","exercise":"ex1","scene":"sc-agents","action":"click","target":"new-agent","caption":"Select New agent","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex1-s2","exercise":"ex1","scene":"sc-agent-new","action":"fill","target":null,"caption":"Enter the agent Name","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Name","value":"Contoso Task Alert Agent \u003cyour initials\u003e","fill":null}]},{"id":"ex1-s3","exercise":"ex1","scene":"sc-agent-new","action":"fill","target":null,"caption":"Paste the Instructions","sub":"Role, the five steps for a request, and the boundaries.","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Instructions","value":"You are the Contoso Task Alert Agent. You help operations team members send task notification emails.\n## Your role\n- Help users send task notification emails with consistent, accurate content.\n- Answer questions about the notification process.\n- Do not send a notification unless the user explicitly asks you to.\n## When a user asks to send a task notification\n1. Identify the following required details from the conversation:\n   - Complete work or school email address\n   - Task title\n   - Task details or description\n   - Due date\n2. If any required detail is missing, ask the user for it before proceeding.\n3. Summarize the notification details for the user and ask them to confirm before sending.\n4. When the user confirms, use the Send task notification email tool to send the notification.\n5. After the workflow runs, relay the confirmation to the user.\n## Boundaries\n- Do not guess or infer the recipient email address. Always confirm it with the user.\n- Do not send notifications to multiple recipients in a single workflow call.\n- If the user cancels at any point, acknowledge the cancellation and do not send the email.","fill":null}]},{"id":"ex1-s4","exercise":"ex1","scene":"sc-agent-new","action":"click","target":"save-agent","caption":"Select Save","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"Contoso Task Alert Agent \u003cyour initials\u003e is saved with your instructions","check":"chk-saved"},{"id":"ex2-s1","exercise":"ex2","scene":"sc-workflows","action":"click","target":"new-workflow","caption":"Select New workflow","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex2-s2","exercise":"ex2","scene":"sc-flow","action":"fill","target":null,"caption":"Set Trigger type to When an agent calls the workflow","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Trigger type","value":"When an agent calls the workflow","fill":null}]},{"id":"ex2-s3","exercise":"ex2","scene":"sc-flow","action":"fill","target":null,"caption":"Enter the Workflow name","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Workflow name","value":"Send Task Notification Email \u003cyour initials\u003e","fill":null}]},{"id":"ex2-s4","exercise":"ex2","scene":"sc-flow","action":"fill","target":null,"caption":"Add the inputs: Recipient Email, Task Title, Task Details, Due Date","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Recipient Email","value":"Text · The complete work or school email address of the person who should receive the task notification. Do not guess or infer this value.","fill":null},{"label":"Task Title","value":"Text · The short title of the task that the notification is about.","fill":null},{"label":"Task Details","value":"Text · A brief description of what the task involves, including any relevant context.","fill":null},{"label":"Due Date","value":"Text · The due date of the task, stated as the user provided it.","fill":null}]},{"id":"ex2-s5","exercise":"ex2","scene":"sc-flow","action":"click","target":"add-action","caption":"Select Insert a new action, then Send an email (V2)","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["card-email"],"hide":[],"activate":null,"set":{}},{"id":"ex2-s6","exercise":"ex2","scene":"sc-flow-email","action":"fill","target":null,"caption":"Fill in To, Subject and Body","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"To","value":"Recipient Email (dynamic content)","fill":"dynamic"},{"label":"Subject","value":"Task notification: [Task Title]","fill":null},{"label":"Body","value":"Task notification\n\nTask: [Task Title]\nDetails: [Task Details]\nDue date: [Due Date]\n\nThis notification was sent by the Contoso Task Alert Agent.","fill":null}]},{"id":"ex2-s7","exercise":"ex2","scene":"sc-flow-respond","action":"fill","target":null,"caption":"Fill in Status, Confirmation and Asynchronous response","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Status","value":"Email sent","fill":null},{"label":"Confirmation","value":"Task notification sent to: [Recipient Email]","fill":null},{"label":"Asynchronous response","value":"Off","fill":null}]},{"id":"ex2-s8","exercise":"ex2","scene":"sc-flow-respond","action":"click","target":"publish","caption":"Select Publish","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{"status":"Published"},"expected":"The workflow status reads Published","check":"chk-published"},{"id":"ex3-s1","exercise":"ex3","scene":"sc-tools","action":"click","target":"add-tool","caption":"Select Add a tool","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex3-s2","exercise":"ex3","scene":"sc-add-tool","action":"click","target":"flt-workflow","caption":"Select the Workflows filter","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex3-s3","exercise":"ex3","scene":"sc-add-tool","action":"click","target":"opt-wf","caption":"Select Send Task Notification Email","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{}},{"id":"ex3-s4","exercise":"ex3","scene":"sc-tool-config","action":"fill","target":null,"caption":"Fill in Name and Description for AI","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Name","value":"Send Task Notification Email \u003cyour initials\u003e","fill":null},{"label":"Description for AI","value":"Sends a formatted task notification email to a specified recipient. Use when the user asks to send a notification about a task and all required details are available and confirmed: recipient email, task title, task details, and due date.","fill":null}]},{"id":"ex3-s5","exercise":"ex3","scene":"sc-tool-config","action":"fill","target":null,"caption":"Set Ask the end user before running to Yes","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Ask the end user before running","value":"Yes","fill":null}]},{"id":"ex3-s6","exercise":"ex3","scene":"sc-tool-config","action":"fill","target":null,"caption":"Check Fill using for Recipient Email and the other inputs","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Recipient Email","value":"Dynamically fill with AI","fill":"ai"},{"label":"Task Title","value":"Dynamically fill with AI","fill":"ai"},{"label":"Task Details","value":"Dynamically fill with AI","fill":"ai"},{"label":"Due Date","value":"Dynamically fill with AI","fill":"ai"}],"expected":"Ask the end user before running is Yes, and all four inputs use Dynamically fill with AI","check":"chk-tool"},{"id":"ex4-s1","exercise":"ex4","scene":"sc-test","action":"chat","target":"test-prompt","caption":"Send the success-path message in Preview","sub":"","copy":"Send a task notification to \u003cyour email address\u003e for the task \"Server Patch Update.\" The task involves applying monthly security patches to production servers. It's due \u003cdue date\u003e.","text":"Send a task notification to \u003cyour email address\u003e for the task \"Server Patch Update.\" The task involves applying monthly security patches to production servers. It's due \u003cdue date\u003e.","menu":null,"menuItem":false,"reveal":["m-confirm"],"hide":[],"activate":null,"set":{},"expected":"The agent asks you to confirm before the tool runs","check":"chk-confirm","reply":"The agent asks you to confirm before the tool runs"},{"id":"ex4-s2","exercise":"ex4","scene":"sc-test","action":"click","target":"btn-confirm","caption":"Approve the confirmation: select Confirm","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["act-tool"],"hide":[],"activate":null,"set":{}},{"id":"ex4-s3","exercise":"ex4","scene":"sc-outlook","action":"show","target":"mail-1","caption":"Find Task notification: Server Patch Update in the inbox","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"An email arrives with the subject Task notification: Server Patch Update","check":"chk-success"},{"id":"ex4-s4","exercise":"ex4","scene":"sc-test-2","action":"chat","target":"test-prompt","caption":"Send a request with details missing","sub":"","copy":"Send a notification for the task \"Backup Validation.\"","text":"Send a notification for the task \"Backup Validation.\"","menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"The agent asks for the missing email address and due date before it sends anything","check":"chk-missing","reply":"The agent asks for the missing email address and due date before it sends anything"},{"id":"ex4-s5","exercise":"ex4","scene":"sc-test-3","action":"chat","target":"test-prompt","caption":"Send the Access Review request","sub":"","copy":"Send a task notification to \u003cyour email address\u003e for \"Access Review.\" The task involves reviewing and removing inactive user accounts. It's due \u003cdue date\u003e.","text":"Send a task notification to \u003cyour email address\u003e for \"Access Review.\" The task involves reviewing and removing inactive user accounts. It's due \u003cdue date\u003e.","menu":null,"menuItem":false,"reveal":["m-confirm"],"hide":[],"activate":null,"set":{},"reply":""},{"id":"ex4-s6","exercise":"ex4","scene":"sc-test-3","action":"chat","target":"test-prompt","caption":"Decline at the confirmation","sub":"","copy":"Cancel, don't send the email.","text":"Cancel, don't send the email.","menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"No email is sent, and the workflow's Activity tab shows no new run","check":"chk-cancel","reply":"No email is sent, and the workflow's Activity tab shows no new run"},{"id":"ex4-s7","exercise":"ex4","scene":"sc-flow-run","action":"fill","target":null,"caption":"Run the workflow with Recipient Email not-an-email","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"fields":[{"label":"Recipient Email","value":"not-an-email","fill":null},{"label":"Task Title","value":"Incident Report","fill":null},{"label":"Task Details","value":"Document the root cause of a recent service outage.","fill":null},{"label":"Due Date","value":"\u003cdue date\u003e","fill":null}]},{"id":"ex4-s8","exercise":"ex4","scene":"sc-flow-run","action":"click","target":"run-go","caption":"Select Run and watch it fail","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":["run-failed"],"hide":[],"activate":null,"set":{},"expected":"The run fails at the Send an email (V2) step because not-an-email isn't a valid address","check":"chk-failure"},{"id":"ex5-s1","exercise":"ex5","scene":"sc-tool-config","action":"show","target":"sec-inputs","caption":"Review Inputs and the other tool settings","sub":"","copy":null,"text":null,"menu":null,"menuItem":false,"reveal":[],"hide":[],"activate":null,"set":{},"expected":"All four paths behaved as expected: sent, asked, cancelled and failed","check":"chk-review"}],"exercises":[{"id":"ex1","label":"Exercise 1: Create the agent","first":0},{"id":"ex2","label":"Exercise 2: Create the workflow that sends the email","first":4},{"id":"ex3","label":"Exercise 3: Add the workflow as a tool that asks first","first":12},{"id":"ex4","label":"Exercise 4: Test the four paths","first":18},{"id":"ex5","label":"Exercise 5: Review and refine","first":26}]}</script>
+<script>/* mtt-lab-walkthrough - scene library.
+   Simplified, labelled recreations of product screens for the presenter walkthrough.
+   They are NOT screenshots or pixel copies: no product logos or icons, generic layout, plain labels.
+   Every element a step can target carries data-id (stable id) and data-label (the words a caption uses).
+   The registry below is read by scripts/lab_check.py (between the REGISTRY markers): keep it valid JSON. */
+var LW_REGISTRY = /*REGISTRY*/{
+  "m365-copilot.chat": {"app": "Microsoft Copilot", "url": "m365.cloud.microsoft/chat",
+    "about": "Copilot app: left rail, agents list (each card has a More options button), chat and prompt box",
+    "implicit": {"new-agent": "New agent", "prompt": "Message Copilot", "send": "Send"},
+    "derived": {"agents": [["-more", "More options"]]},
+    "defaults": {"nav": [{"id": "nav-chat", "label": "Chat"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-create", "label": "Create"}]},
+    "props": "nav, agents[{id,label,desc}], messages[{id,who,text,hidden}]"},
+  "m365-copilot.agent-builder": {"app": "Agent Builder", "url": "m365.cloud.microsoft/chat",
+    "about": "Agent Builder: Describe / Configure tabs, configuration fields, preview chat",
+    "implicit": {"tab-describe": "Describe", "tab-configure": "Configure", "create": "Create", "more": "More options", "prompt": "Ask a question", "send": "Send"},
+    "props": "fields[{id,label,value,type}], knowledge[{id,label}], messages"},
+  "copilot-studio.overview": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com",
+    "about": "Agent page, Overview: details (name, description, instructions), knowledge and tools summaries",
+    "implicit": {"test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "edit-details": "Edit", "add-knowledge": "Add knowledge", "add-tool": "Add tool"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, tabs, nav, fields, knowledge[{id,label,kind}], tools[{id,label,kind}]"},
+  "copilot-studio.knowledge": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Agent page, Knowledge tab: knowledge sources and their status",
+    "implicit": {"test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "add-knowledge": "Add knowledge"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, tabs, knowledge[{id,label,kind,status}]"},
+  "copilot-studio.tools": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Agent page, Tools tab: tools list and Add a tool",
+    "implicit": {"test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "add-tool": "Add a tool"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "derived": {"tools": [["-more", "More options"]]},
+    "props": "agent, tabs, tools[{id,label,kind,status}]"},
+  "copilot-studio.add-tool": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Add a tool dialog: search, filter chips, options list",
+    "implicit": {"tool-search": "Search", "cancel": "Cancel"},
+    "defaults": {"filters": [{"id": "flt-all", "label": "All"}, {"id": "flt-connector", "label": "Connector"}, {"id": "flt-workflow", "label": "Workflows"}, {"id": "flt-prompt", "label": "Prompt"}]},
+    "props": "filters, options[{id,label,desc}], buttons"},
+  "copilot-studio.tool-config": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Tool configuration: Details, Inputs (Fill using per input), Completion, Save",
+    "implicit": {"sec-details": "Details", "sec-inputs": "Inputs", "sec-completion": "Completion", "save": "Save"},
+    "props": "tool, details[{id,label,value,type}], inputs[{id,label,fill,value}], completion[{id,label,value}]"},
+  "copilot-studio.test": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Agent page with the Test pane: chat, activity, connection card, Manage connections",
+    "implicit": {"test-prompt": "Type your message", "test-send": "Send", "test-more": "More options", "test-new": "Start new test session", "test": "Test", "publish": "Publish", "settings": "Settings", "more": "More options", "edit-details": "Edit", "add-knowledge": "Add knowledge", "add-tool": "Add tool"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, testTitle, tabs, fields, messages[{id,who,text,hidden,card}], activity[{id,label,hidden}]"},
+  "copilot-studio.channels": {"app": "Copilot Studio", "url": "copilotstudio.microsoft.com", "about": "Channels tab: channel tiles, Publish, side panel",
+    "implicit": {"publish": "Publish", "settings": "Settings", "more": "More options"},
+    "defaults": {"tabs": [{"id": "tab-overview", "label": "Overview"}, {"id": "tab-knowledge", "label": "Knowledge"}, {"id": "tab-tools", "label": "Tools"}, {"id": "tab-topics", "label": "Topics"}, {"id": "tab-activity", "label": "Activity"}, {"id": "tab-channels", "label": "Channels"}],
+                 "nav": [{"id": "nav-home", "label": "Home"}, {"id": "nav-agents", "label": "Agents"}, {"id": "nav-workflows", "label": "Workflows"}, {"id": "nav-tools", "label": "Tools"}]},
+    "props": "agent, channels[{id,label,status}], panel{id,title,fields,buttons,hidden}"},
+  "flow.designer": {"app": "Workflow designer", "url": "copilotstudio.microsoft.com", "about": "Workflow designer: trigger and action cards, insert action, parameters panel",
+    "implicit": {"add-action": "Insert a new action", "save": "Save", "publish": "Publish", "run": "Run"},
+    "props": "app, title, status, cards[{id,label,kind,hidden}], panel{id,title,fields,buttons}"},
+  "excel.web": {"app": "Excel", "url": "excel.cloud.microsoft", "about": "Excel for the web: formula bar, grid, sheet tabs",
+    "implicit": {"formula": "Formula bar"},
+    "props": "file, columns[labels], rows[{id,cells,hidden}], sheets[{id,label}]"},
+  "outlook.web": {"app": "Outlook", "url": "outlook.cloud.microsoft", "about": "Outlook on the web: folders, message list, reading pane",
+    "implicit": {"new-mail": "New mail", "reading": "Reading pane"},
+    "defaults": {"folders": [{"id": "fld-inbox", "label": "Inbox"}, {"id": "fld-sent", "label": "Sent Items"}]},
+    "props": "folders, mail[{id,from,subject,preview,hidden}], reading{subject,from,body}"},
+  "teams.chat": {"app": "Teams", "url": "teams.cloud.microsoft", "about": "Teams chat: chat list, conversation with cards, compose box",
+    "implicit": {"compose": "Type a message", "send": "Send"},
+    "props": "chats[{id,label}], messages[{id,who,text,hidden,card{id,title,text,buttons}}]"},
+  "azure.home": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Azure portal home: search, Azure services, recent resources",
+    "implicit": {"search": "Search", "create-resource": "Create a resource"},
+    "props": "services[{id,label}], recent[{id,label,kind}]"},
+  "azure.create": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Create wizard: tabs with fields, Review + create, Create, validation banner",
+    "implicit": {"review-create": "Review + create", "previous": "Previous", "next": "Next", "create": "Create", "validation": "Validation passed"},
+    "props": "breadcrumb, title, tabs[{id,label,note,fields,buttons,table}] (a tab with id 'tab-review' lists every value set)"},
+  "azure.blade": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Resource blade: menu, command bar, essentials, table, side panel",
+    "props": "title, kind, menu[{id,label}], commands[{id,label}], essentials[{label,value}], table{id,columns,rows}, panel{id,title,fields,buttons,hidden}, notice{id,text,hidden}"},
+  "azure.cloudshell": {"app": "Microsoft Azure", "url": "portal.azure.com", "about": "Azure portal with the Cloud Shell pane",
+    "implicit": {"shell-input": "Cloud Shell prompt"},
+    "props": "shell (Bash or PowerShell), lines[{id,text,kind,hidden}]"},
+  "vscode.editor": {"app": "Visual Studio Code", "url": "", "about": "Editor: explorer, code lines, optional Copilot Chat panel",
+    "implicit": {"chat-prompt": "Ask Copilot", "chat-send": "Send"},
+    "props": "files[{id,label}], open, code[{id,text}], chat{messages}"},
+  "github.repo": {"app": "GitHub", "url": "github.com", "about": "Repository: tabs, files, Add file, or Settings with a side nav and form",
+    "implicit": {"tab-code": "Code", "tab-issues": "Issues", "tab-pulls": "Pull requests", "tab-actions": "Actions", "tab-settings": "Settings", "add-file": "Add file", "code-btn": "Code"},
+    "props": "repo, view (code|settings), files[{id,label,msg}], nav[{id,label}], fields, buttons"},
+  "github.actions": {"app": "GitHub", "url": "github.com", "about": "Actions: workflows, runs, jobs and steps",
+    "implicit": {"tab-code": "Code", "tab-actions": "Actions", "run-workflow": "Run workflow"},
+    "props": "repo, workflows[{id,label}], runs[{id,label,status,hidden}], jobs[{id,label,status,hidden,steps}]"},
+  "github.copilot-chat": {"app": "GitHub Copilot", "url": "github.com/copilot", "about": "Copilot Chat: context chips, conversation, prompt",
+    "implicit": {"prompt": "Ask Copilot", "send": "Send"},
+    "props": "context[{id,label}], messages"},
+  "generic.window": {"app": "Application", "url": "", "about": "Any other app: title, fields, buttons, table, list, messages",
+    "props": "app, title, nav, fields, buttons, table, list[{id,label}], messages"}
+}/*END-REGISTRY*/;
+
+(function () {
+  "use strict";
+  var R = LW_REGISTRY;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"}[c]; }); }
+  function hid(o) { return o && o.hidden ? " lw-hidden" : ""; }
+  // a targetable element: stable data-id and data-label, never focusable (the stage is one picture for assistive tech)
+  function t(id, label, cls, inner, tag) {
+    tag = tag || "span";
+    return "<" + tag + " class=\"lw-t " + (cls || "") + "\" data-id=\"" + esc(id) + "\" data-label=\"" + esc(label) + "\">" + (inner == null ? esc(label) : inner) + "</" + tag + ">";
+  }
+  function btn(b, extra) { return t(b.id, b.label, "lw-btn" + (b.kind === "primary" ? " lw-btn--primary" : "") + (extra || "") + hid(b)); }
+  function field(f) {
+    var type = f.type || "text", v = f.value == null ? "" : String(f.value);
+    var shown = v || (f.placeholder ? "" : "");
+    var inner = "<span class=\"lw-field-label\">" + esc(f.label) + (f.required ? " <b aria-hidden=\"true\">*</b>" : "") + "</span>" +
+      "<span class=\"lw-input lw-input--" + esc(type) + "\" data-placeholder=\"" + esc(f.placeholder || "") + "\">" + esc(shown) + "</span>" +
+      (f.fill ? "<span class=\"lw-fill\">Fill using: <b class=\"lw-fill-v\">" + esc(f.fill === "custom" ? "Custom value" : f.fill === "ai" ? "Dynamically fill with AI" : f.fill) + "</b></span>" : "") +
+      (f.help ? "<span class=\"lw-help\">" + esc(f.help) + "</span>" : "");
+    return "<div class=\"lw-t lw-field lw-field--" + esc(type) + hid(f) + "\" data-id=\"" + esc(f.id) + "\" data-label=\"" + esc(f.label) + "\" data-kind=\"field\">" + inner + "</div>";
+  }
+  function fields(list) { return (list || []).length ? "<div class=\"lw-form\">" + list.map(field).join("") + "</div>" : ""; }
+  function buttons(list) { return (list || []).length ? "<div class=\"lw-btnrow\">" + list.map(function (b) { return btn(b); }).join("") + "</div>" : ""; }
+  function table(tb) {
+    if (!tb) return "";
+    var head = (tb.columns || []).map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("");
+    var rows = (tb.rows || []).map(function (r) {
+      var cells = (r.cells || []).map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("");
+      return "<tr class=\"lw-t" + hid(r) + "\" data-id=\"" + esc(r.id) + "\" data-label=\"" + esc((r.cells || [""])[0]) + "\">" + cells + "</tr>";
+    }).join("");
+    return "<table class=\"lw-table\" data-id=\"" + esc(tb.id || "table") + "\"><thead><tr>" + head + "</tr></thead><tbody>" + rows + "</tbody></table>";
+  }
+  function list(items, cls) {
+    return (items || []).length ? "<ul class=\"lw-list " + (cls || "") + "\">" + items.map(function (i) {
+      return "<li class=\"lw-t" + hid(i) + "\" data-id=\"" + esc(i.id) + "\" data-label=\"" + esc(i.label) + "\"><b>" + esc(i.label) + "</b>" +
+        (i.desc ? "<span>" + esc(i.desc) + "</span>" : "") + (i.kind ? "<em>" + esc(i.kind) + "</em>" : "") + (i.status ? "<i class=\"lw-status\">" + esc(i.status) + "</i>" : "") + "</li>";
+    }).join("") + "</ul>" : "";
+  }
+  function card(c) {
+    if (!c) return "";
+    return "<div class=\"lw-card lw-t" + hid(c) + "\" data-id=\"" + esc(c.id) + "\" data-label=\"" + esc(c.title) + "\"><b>" + esc(c.title) + "</b>" +
+      (c.text ? "<p>" + esc(c.text) + "</p>" : "") + buttons(c.buttons) + "</div>";
+  }
+  function messages(ms) {
+    return "<div class=\"lw-msgs\">" + (ms || []).map(function (m) {
+      var who = m.who === "user" ? "user" : m.who === "system" ? "system" : "agent";
+      return "<div class=\"lw-msg lw-msg--" + who + " lw-t" + hid(m) + "\" data-id=\"" + esc(m.id) + "\" data-label=\"" + esc(m.text || (m.card && m.card.title) || "") + "\">" +
+        (m.text ? "<span class=\"lw-bubble\">" + esc(m.text) + "</span>" : "") + card(m.card) + "</div>";
+    }).join("") + "</div>";
+  }
+  function composer(id, label, sendId) {
+    return "<div class=\"lw-composer\">" + t(id, label, "lw-compose-input", "<span class=\"lw-input\" data-placeholder=\"" + esc(label) + "\"></span>") + t(sendId, "Send", "lw-btn lw-btn--primary lw-send") + "</div>";
+  }
+  function tabs(list, active, cls) {
+    return "<div class=\"lw-tabs " + (cls || "") + "\" role=\"presentation\">" + (list || []).map(function (tb, i) {
+      var on = active ? tb.id === active : i === 0;
+      return t(tb.id, tb.label, "lw-tab" + (on ? " is-active" : "") + hid(tb));
+    }).join("") + "</div>";
+  }
+  function nav(list, active) {
+    return "<nav class=\"lw-nav\" aria-hidden=\"true\">" + (list || []).map(function (n, i) {
+      return t(n.id, n.label, "lw-navitem" + ((active ? n.id === active : i === 0) ? " is-active" : "") + hid(n));
+    }).join("") + "</nav>";
+  }
+  function blocks(p) {
+    p = p || {};
+    return (p.note ? "<p class=\"lw-note\">" + esc(p.note) + "</p>" : "") + fields(p.fields) + table(p.table) + list(p.list) +
+      (p.messages ? messages(p.messages) : "") + buttons(p.buttons);
+  }
+  function panel(p) {
+    if (!p) return "";
+    return "<aside class=\"lw-panel lw-t" + (p.hidden ? " lw-hidden" : "") + "\" data-id=\"" + esc(p.id || "panel") + "\" data-label=\"" + esc(p.title || "") + "\">" +
+      "<h4>" + esc(p.title || "") + "</h4>" + blocks(p) + "</aside>";
+  }
+  function chrome(type, p, inner, opts) {
+    var reg = R[type] || {}; opts = opts || {};
+    var app = p.app || reg.app || "Application", url = p.url != null ? p.url : reg.url;
+    return "<div class=\"lw-app lw-app--" + esc(type.split(".")[0]) + "\">" +
+      "<div class=\"lw-browser\" aria-hidden=\"true\"><span class=\"lw-dots\"><i></i><i></i><i></i></span>" + (url ? "<span class=\"lw-url\">" + esc(url) + "</span>" : "") + "</div>" +
+      "<div class=\"lw-appbar\"><span class=\"lw-appmark\" aria-hidden=\"true\"></span><span class=\"lw-appname\">" + esc(app) + "</span>" +
+      (opts.center || "") + "<span class=\"lw-appbar-right\">" + (opts.right || "") + "</span></div>" +
+      "<div class=\"lw-body\">" + inner + "</div>" + (p.notice ? "<div class=\"lw-toast lw-t" + (p.notice.hidden ? " lw-hidden" : "") + "\" data-id=\"" + esc(p.notice.id || "notice") + "\" data-label=\"" + esc(p.notice.text) + "\">" + esc(p.notice.text) + "</div>" : "") + "</div>";
+  }
+  function d(type, key, p) { var r = R[type] || {}; return p[key] || (r.defaults && r.defaults[key]) || []; }
+
+  // Copilot Studio agent page (shared by overview, knowledge, tools, test, channels)
+  function csPage(type, p, view) {
+    var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.agent || "Agent") + "</h3><span class=\"lw-grow\"></span>" +
+      (view !== "channels" ? t("test", "Test", "lw-btn") : "") + t("settings", "Settings", "lw-btn") + t("more", "More options", "lw-btn lw-icon", "…") +
+      t("publish", "Publish", "lw-btn lw-btn--primary") + "</div>";
+    var active = p.activeTab || {overview: "tab-overview", knowledge: "tab-knowledge", tools: "tab-tools", test: "tab-overview", channels: "tab-channels"}[view];
+    var body = "";
+    if (view === "overview" || view === "test") {
+      body = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Details</h4>" + t("edit-details", "Edit", "lw-btn") + "</div>" + fields(p.fields) + "</section>" +
+        "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Knowledge</h4>" + t("add-knowledge", "Add knowledge", "lw-btn") + "</div>" + (list(p.knowledge) || "<p class=\"lw-empty\">No knowledge sources yet</p>") + "</section>" +
+        "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Tools</h4>" + t("add-tool", "Add tool", "lw-btn") + "</div>" + (list(p.tools) || "<p class=\"lw-empty\">No tools yet</p>") + "</section>";
+    } else if (view === "knowledge") {
+      body = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Knowledge</h4>" + t("add-knowledge", "Add knowledge", "lw-btn lw-btn--primary") + "</div>" + (list(p.knowledge) || "<p class=\"lw-empty\">No knowledge sources yet</p>") + "</section>";
+    } else if (view === "tools") {
+      var rows = (p.tools || []).map(function (x) {
+        return "<li class=\"lw-t" + hid(x) + "\" data-id=\"" + esc(x.id) + "\" data-label=\"" + esc(x.label) + "\"><b>" + esc(x.label) + "</b>" + (x.kind ? "<em>" + esc(x.kind) + "</em>" : "") +
+          (x.status ? "<i class=\"lw-status\">" + esc(x.status) + "</i>" : "") + t(x.id + "-more", "More options", "lw-btn lw-icon", "…") + "</li>";
+      }).join("");
+      body = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Tools</h4>" + t("add-tool", "Add a tool", "lw-btn lw-btn--primary") + "</div>" + (rows ? "<ul class=\"lw-list\">" + rows + "</ul>" : "<p class=\"lw-empty\">No tools yet</p>") + "</section>";
+    } else if (view === "channels") {
+      body = "<section class=\"lw-sec\"><h4>Channels</h4><div class=\"lw-tiles\">" + (p.channels || []).map(function (c) {
+        return t(c.id, c.label, "lw-tile" + hid(c), "<b>" + esc(c.label) + "</b>" + (c.status ? "<i class=\"lw-status\">" + esc(c.status) + "</i>" : ""));
+      }).join("") + "</div></section>";
+    }
+    var test = "";
+    if (view === "test") {
+      test = "<aside class=\"lw-testpane\"><div class=\"lw-sechead\"><h4>" + esc(p.testTitle || "Test your agent") + "</h4>" + t("test-new", "Start new test session", "lw-btn lw-icon", "↻") + t("test-more", "More options", "lw-btn lw-icon", "…") + "</div>" +
+        messages(p.messages) + ((p.activity || []).length ? "<div class=\"lw-activity\"><h5>Activity</h5>" + list(p.activity, "lw-steps") + "</div>" : "") +
+        composer("test-prompt", "Type your message", "test-send") + "</aside>";
+    }
+    var main = "<div class=\"lw-main\">" + head + tabs(d(type, "tabs", p), active, "lw-pagetabs") + "<div class=\"lw-scroll\">" + body + "</div></div>";
+    return chrome(type, p, nav(d(type, "nav", p), "nav-agents") + main + test + panel(p.panel), {});
+  }
+
+  var RENDER = {
+    "m365-copilot.chat": function (type, p) {
+      var agents = "<div class=\"lw-side\"><div class=\"lw-sechead\"><h4>Agents</h4>" + t("new-agent", "New agent", "lw-btn") + "</div><ul class=\"lw-list lw-agents\">" +
+        (p.agents || []).map(function (a) {
+          return "<li class=\"lw-t" + hid(a) + "\" data-id=\"" + esc(a.id) + "\" data-label=\"" + esc(a.label) + "\"><span class=\"lw-avatar\" aria-hidden=\"true\">" + esc((a.label || "?").charAt(0)) + "</span><b>" + esc(a.label) + "</b>" +
+            (a.desc ? "<span>" + esc(a.desc) + "</span>" : "") + t(a.id + "-more", "More options", "lw-btn lw-icon", "…") + "</li>";
+        }).join("") + "</ul></div>";
+      var main = "<div class=\"lw-main lw-chatmain\">" + messages(p.messages) + composer("prompt", "Message Copilot", "send") + "</div>";
+      return chrome(type, p, nav(d(type, "nav", p), "nav-agents") + agents + main);
+    },
+    "m365-copilot.agent-builder": function (type, p) {
+      var left = "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.agent || "New agent") + "</h3><span class=\"lw-grow\"></span>" + t("more", "More options", "lw-btn lw-icon", "…") + t("create", p.createLabel || "Create", "lw-btn lw-btn--primary") + "</div>" +
+        tabs([{id: "tab-describe", label: "Describe"}, {id: "tab-configure", label: "Configure"}], p.tab || "tab-configure") + "<div class=\"lw-scroll\">" + fields(p.fields) +
+        ((p.knowledge || []).length ? "<section class=\"lw-sec\"><h4>Knowledge</h4>" + list(p.knowledge) + "</section>" : "") + "</div></div>";
+      var right = "<aside class=\"lw-testpane\"><div class=\"lw-sechead\"><h4>Preview</h4></div>" + messages(p.messages) + composer("prompt", "Ask a question", "send") + "</aside>";
+      return chrome(type, p, left + right);
+    },
+    "copilot-studio.overview": function (type, p) { return csPage(type, p, "overview"); },
+    "copilot-studio.knowledge": function (type, p) { return csPage(type, p, "knowledge"); },
+    "copilot-studio.tools": function (type, p) { return csPage(type, p, "tools"); },
+    "copilot-studio.test": function (type, p) { return csPage(type, p, "test"); },
+    "copilot-studio.channels": function (type, p) { return csPage(type, p, "channels"); },
+    "copilot-studio.add-tool": function (type, p) {
+      var modal = "<div class=\"lw-modal\"><div class=\"lw-sechead\"><h3>" + esc(p.title || "Add a tool") + "</h3></div>" +
+        t("tool-search", "Search", "lw-search", "<span class=\"lw-input\" data-placeholder=\"Search\"></span>") +
+        "<div class=\"lw-chips\">" + d(type, "filters", p).map(function (f, i) { return t(f.id, f.label, "lw-chip" + (i === 0 ? " is-active" : "")); }).join("") + "</div>" +
+        list(p.options, "lw-options") + "<div class=\"lw-btnrow\">" + t("cancel", "Cancel", "lw-btn") + (p.buttons || []).map(function (b) { return btn(b); }).join("") + "</div></div>";
+      return chrome(type, p, "<div class=\"lw-dim\"></div>" + modal);
+    },
+    "copilot-studio.tool-config": function (type, p) {
+      var inputs = (p.inputs || []).map(function (i) { return field({id: i.id, label: i.label, value: i.value, type: i.type || "text", fill: i.fill || "ai", hidden: i.hidden, help: i.help}); }).join("");
+      var body = "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.tool || "Tool") + "</h3><span class=\"lw-grow\"></span>" + t("save", "Save", "lw-btn lw-btn--primary") + "</div><div class=\"lw-scroll\">" +
+        "<section class=\"lw-sec\">" + t("sec-details", "Details", "lw-sectitle", "<h4>Details</h4>", "div") + fields(p.details) + "</section>" +
+        "<section class=\"lw-sec\">" + t("sec-inputs", "Inputs", "lw-sectitle", "<h4>Inputs</h4>", "div") + (inputs ? "<div class=\"lw-form\">" + inputs + "</div>" : "<p class=\"lw-empty\">No inputs</p>") + "</section>" +
+        "<section class=\"lw-sec\">" + t("sec-completion", "Completion", "lw-sectitle", "<h4>Completion</h4>", "div") + fields(p.completion) + "</section></div></div>";
+      return chrome(type, p, body);
+    },
+    "flow.designer": function (type, p) {
+      var cards = (p.cards || []).map(function (c, i) {
+        return (i ? "<div class=\"lw-connector\" aria-hidden=\"true\"></div>" : "") +
+          t(c.id, c.label, "lw-flowcard lw-flowcard--" + esc(c.kind || "action") + hid(c), "<em>" + esc(c.kind === "trigger" ? "Trigger" : c.kind === "respond" ? "Response" : "Action") + "</em><b>" + esc(c.label) + "</b>", "div");
+      }).join("") + "<div class=\"lw-connector\" aria-hidden=\"true\"></div>" + t("add-action", "Insert a new action", "lw-addaction", "+");
+      var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.title || "Workflow") + "</h3>" + (p.status ? "<i class=\"lw-status lw-t\" data-id=\"status\" data-label=\"" + esc(p.status) + "\">" + esc(p.status) + "</i>" : "") + "<span class=\"lw-grow\"></span>" +
+        t("run", "Run", "lw-btn") + t("save", "Save", "lw-btn") + t("publish", "Publish", "lw-btn lw-btn--primary") + "</div>";
+      return chrome(type, p, "<div class=\"lw-main\">" + head + "<div class=\"lw-canvas\">" + cards + "</div></div>" + panel(p.panel));
+    },
+    "excel.web": function (type, p) {
+      var cols = p.columns || [];
+      var head = "<tr><th></th>" + cols.map(function (c, i) { return "<th>" + String.fromCharCode(65 + i) + "</th>"; }).join("") + "</tr>";
+      var first = "<tr><th>1</th>" + cols.map(function (c) { return "<td class=\"lw-hdr\">" + esc(c) + "</td>"; }).join("") + "</tr>";
+      var rows = (p.rows || []).map(function (r, i) {
+        return "<tr class=\"lw-t" + hid(r) + "\" data-id=\"" + esc(r.id) + "\" data-label=\"" + esc((r.cells || [""])[0]) + "\"><th>" + (i + 2) + "</th>" + (r.cells || []).map(function (c) { return "<td>" + esc(c) + "</td>"; }).join("") + "</tr>";
+      }).join("");
+      var sheets = "<div class=\"lw-sheets\">" + (p.sheets || [{id: "sheet-1", label: "Sheet1"}]).map(function (s, i) { return t(s.id, s.label, "lw-sheet" + (i === 0 ? " is-active" : "")); }).join("") + "</div>";
+      return chrome(type, p, "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.file || "Workbook.xlsx") + "</h3></div>" +
+        t("formula", "Formula bar", "lw-formula", "<em>fx</em><span class=\"lw-input\"></span>", "div") + "<div class=\"lw-scroll\"><table class=\"lw-grid\">" + head + first + rows + "</table></div>" + sheets + "</div>");
+    },
+    "outlook.web": function (type, p) {
+      var folders = "<div class=\"lw-side lw-side--narrow\">" + t("new-mail", "New mail", "lw-btn lw-btn--primary") + "<ul class=\"lw-list\">" + d(type, "folders", p).map(function (f, i) { return "<li class=\"lw-t" + (i === 0 ? " is-active" : "") + "\" data-id=\"" + esc(f.id) + "\" data-label=\"" + esc(f.label) + "\"><b>" + esc(f.label) + "</b></li>"; }).join("") + "</ul></div>";
+      var mail = "<div class=\"lw-side\"><ul class=\"lw-list lw-mail\">" + (p.mail || []).map(function (m) {
+        return "<li class=\"lw-t" + hid(m) + "\" data-id=\"" + esc(m.id) + "\" data-label=\"" + esc(m.subject) + "\"><b>" + esc(m.from) + "</b><span>" + esc(m.subject) + "</span>" + (m.preview ? "<em>" + esc(m.preview) + "</em>" : "") + "</li>";
+      }).join("") + "</ul></div>";
+      var r = p.reading || {};
+      var read = "<div class=\"lw-main lw-t" + (r.hidden ? " lw-hidden" : "") + "\" data-id=\"reading\" data-label=\"Reading pane\"><div class=\"lw-reading\"><h3>" + esc(r.subject || "") + "</h3>" + (r.from ? "<p class=\"lw-muted\">" + esc(r.from) + "</p>" : "") + "<pre class=\"lw-body-text\">" + esc(r.body || "") + "</pre></div></div>";
+      return chrome(type, p, folders + mail + read);
+    },
+    "teams.chat": function (type, p) {
+      var chats = "<div class=\"lw-side\"><div class=\"lw-sechead\"><h4>Chat</h4></div>" + list(p.chats) + "</div>";
+      return chrome(type, p, nav([{id: "nav-activity", label: "Activity"}, {id: "nav-chat", label: "Chat"}, {id: "nav-teams", label: "Teams"}, {id: "nav-apps", label: "Apps"}], "nav-chat") + chats +
+        "<div class=\"lw-main lw-chatmain\"><div class=\"lw-pagehead\"><h3>" + esc(p.title || "Chat") + "</h3></div>" + messages(p.messages) + composer("compose", "Type a message", "send") + "</div>");
+    },
+    "azure.home": function (type, p) {
+      var search = t("search", "Search", "lw-search lw-search--top", "<span class=\"lw-input\" data-placeholder=\"Search resources, services, and docs\"></span>");
+      var svc = "<section class=\"lw-sec\"><h4>Azure services</h4><div class=\"lw-tiles\">" + t("create-resource", "Create a resource", "lw-tile", "<b>+</b><span>Create a resource</span>") +
+        (p.services || []).map(function (s) { return t(s.id, s.label, "lw-tile" + hid(s), "<span>" + esc(s.label) + "</span>"); }).join("") + "</div></section>";
+      var recent = (p.recent || []).length ? "<section class=\"lw-sec\"><h4>Resources</h4>" + list(p.recent) + "</section>" : "";
+      return chrome(type, p, "<div class=\"lw-main\"><div class=\"lw-scroll\">" + svc + recent + "</div></div>", {center: search});
+    },
+    "azure.create": function (type, p) {
+      var tb = p.tabs || [];
+      var panels = tb.map(function (x, i) {
+        var review = x.id === "tab-review";
+        return "<div class=\"lw-tabpanel" + (i === 0 ? " is-active" : "") + "\" data-panel=\"" + esc(x.id) + "\">" + (x.note ? "<p class=\"lw-note\">" + esc(x.note) + "</p>" : "") +
+          (review ? t("validation", "Validation passed", "lw-banner lw-hidden", "✓ Validation passed") + "<dl class=\"lw-summary\" data-summary=\"1\"></dl>" : "") +
+          fields(x.fields) + table(x.table) + buttons(x.buttons) + "</div>";
+      }).join("");
+      var foot = "<div class=\"lw-wizfoot\">" + t("previous", "Previous", "lw-btn") + t("next", "Next", "lw-btn") + t("review-create", "Review + create", "lw-btn lw-btn--primary") + t("create", "Create", "lw-btn lw-btn--primary lw-hidden") + "</div>";
+      var head = "<div class=\"lw-pagehead lw-pagehead--azure\"><div><p class=\"lw-crumb\">" + esc(p.breadcrumb || "Home") + "</p><h3>" + esc(p.title || "Create") + "</h3></div></div>";
+      return chrome(type, p, "<div class=\"lw-main\">" + head + tabs(tb, null, "lw-wiztabs") + "<div class=\"lw-scroll\">" + panels + "</div>" + foot + "</div>",
+        {center: "<span class=\"lw-search lw-search--top\"><span class=\"lw-input\" data-placeholder=\"Search resources, services, and docs\"></span></span>"});
+    },
+    "azure.blade": function (type, p) {
+      var menu = "<div class=\"lw-side lw-side--narrow lw-blademenu\"><ul class=\"lw-list\">" + (p.menu || []).map(function (m, i) {
+        return m.group ? "<li class=\"lw-group\">" + esc(m.group) + "</li>" : "<li class=\"lw-t" + (m.active ? " is-active" : "") + hid(m) + "\" data-id=\"" + esc(m.id) + "\" data-label=\"" + esc(m.label) + "\"><b>" + esc(m.label) + "</b></li>";
+      }).join("") + "</ul></div>";
+      var cmds = (p.commands || []).length ? "<div class=\"lw-cmdbar\">" + p.commands.map(function (c) { return btn(c); }).join("") + "</div>" : "";
+      var ess = (p.essentials || []).length ? "<dl class=\"lw-essentials\">" + p.essentials.map(function (e) { return "<div><dt>" + esc(e.label) + "</dt><dd>" + esc(e.value) + "</dd></div>"; }).join("") + "</dl>" : "";
+      var head = "<div class=\"lw-pagehead lw-pagehead--azure\"><div><p class=\"lw-crumb\">" + esc(p.breadcrumb || "Home") + "</p><h3>" + esc(p.title || "Resource") + "</h3><p class=\"lw-muted\">" + esc(p.kind || "") + "</p></div></div>";
+      return chrome(type, p, menu + "<div class=\"lw-main\">" + head + cmds + "<div class=\"lw-scroll\">" + ess + blocks({fields: p.fields, table: p.table, list: p.list}) + "</div></div>" + panel(p.panel),
+        {center: "<span class=\"lw-search lw-search--top\"><span class=\"lw-input\" data-placeholder=\"Search resources, services, and docs\"></span></span>"});
+    },
+    "azure.cloudshell": function (type, p) {
+      var lines = (p.lines || []).map(function (l) {
+        return "<div class=\"lw-t lw-line lw-line--" + esc(l.kind || "out") + hid(l) + "\" data-id=\"" + esc(l.id) + "\" data-label=\"" + esc(l.text) + "\">" + esc(l.text) + "</div>";
+      }).join("");
+      var shell = "<div class=\"lw-shell\"><div class=\"lw-shellhead\">" + esc(p.shell || "Bash") + "</div><div class=\"lw-shellbody\">" + lines +
+        t("shell-input", "Cloud Shell prompt", "lw-line lw-line--cmd lw-shellinput", "<span class=\"lw-prompt\">$</span><span class=\"lw-input\"></span>", "div") + "</div></div>";
+      return chrome(type, p, "<div class=\"lw-main\"><div class=\"lw-scroll\"><section class=\"lw-sec\"><h4>" + esc(p.title || "Azure portal") + "</h4>" + list(p.list) + "</section></div>" + shell + "</div>");
+    },
+    "vscode.editor": function (type, p) {
+      var files = "<div class=\"lw-side lw-side--narrow lw-explorer\"><h5>Explorer</h5>" + list(p.files) + "</div>";
+      var code = (p.code || []).map(function (c, i) {
+        return "<div class=\"lw-t lw-codeline" + hid(c) + "\" data-id=\"" + esc(c.id) + "\" data-label=\"" + esc(c.label || c.text) + "\"><em>" + (i + 1) + "</em><span class=\"lw-input\">" + esc(c.text) + "</span></div>";
+      }).join("");
+      var chat = p.chat ? "<aside class=\"lw-testpane\"><div class=\"lw-sechead\"><h4>Copilot Chat</h4></div>" + messages(p.chat.messages) + composer("chat-prompt", "Ask Copilot", "chat-send") + "</aside>" : "";
+      return chrome(type, p, files + "<div class=\"lw-main lw-editor\"><div class=\"lw-edtab\">" + esc(p.open || "file") + "</div><div class=\"lw-scroll lw-code\">" + code + "</div></div>" + chat);
+    },
+    "github.repo": function (type, p) {
+      var gtabs = [{id: "tab-code", label: "Code"}, {id: "tab-issues", label: "Issues"}, {id: "tab-pulls", label: "Pull requests"}, {id: "tab-actions", label: "Actions"}, {id: "tab-settings", label: "Settings"}];
+      var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.repo || "owner/repository") + "</h3></div>" + tabs(gtabs, p.view === "settings" ? "tab-settings" : "tab-code", "lw-pagetabs");
+      var body;
+      if (p.view === "settings") {
+        body = "<div class=\"lw-split\">" + nav(p.nav || [], p.navActive) + "<div class=\"lw-scroll\"><section class=\"lw-sec\"><h4>" + esc(p.title || "Settings") + "</h4>" + blocks({note: p.note, fields: p.fields, buttons: p.buttons}) + "</section></div></div>";
+      } else {
+        body = "<div class=\"lw-scroll\"><div class=\"lw-btnrow\">" + t("add-file", "Add file", "lw-btn") + t("code-btn", "Code", "lw-btn lw-btn--primary") + "</div>" +
+          "<ul class=\"lw-list lw-files\">" + (p.files || []).map(function (f) { return "<li class=\"lw-t" + hid(f) + "\" data-id=\"" + esc(f.id) + "\" data-label=\"" + esc(f.label) + "\"><b>" + esc(f.label) + "</b><span>" + esc(f.msg || "") + "</span></li>"; }).join("") + "</ul>" + blocks({fields: p.fields, buttons: p.buttons}) + "</div>";
+      }
+      return chrome(type, p, "<div class=\"lw-main\">" + head + body + "</div>" + panel(p.panel));
+    },
+    "github.actions": function (type, p) {
+      var head = "<div class=\"lw-pagehead\"><h3>" + esc(p.repo || "owner/repository") + "</h3></div>" + tabs([{id: "tab-code", label: "Code"}, {id: "tab-actions", label: "Actions"}], "tab-actions", "lw-pagetabs");
+      var wf = "<div class=\"lw-side lw-side--narrow\"><h5>Workflows</h5>" + list(p.workflows) + "</div>";
+      var runs = "<section class=\"lw-sec\"><div class=\"lw-sechead\"><h4>Runs</h4>" + t("run-workflow", "Run workflow", "lw-btn lw-btn--primary") + "</div>" + list(p.runs) + "</section>";
+      var jobs = (p.jobs || []).map(function (j) {
+        return "<section class=\"lw-sec lw-t" + hid(j) + "\" data-id=\"" + esc(j.id) + "\" data-label=\"" + esc(j.label) + "\"><h4>" + esc(j.label) + " <i class=\"lw-status\">" + esc(j.status || "") + "</i></h4>" + list(j.steps, "lw-steps") + "</section>";
+      }).join("");
+      return chrome(type, p, wf + "<div class=\"lw-main\">" + head + "<div class=\"lw-scroll\">" + runs + jobs + "</div></div>");
+    },
+    "github.copilot-chat": function (type, p) {
+      var ctx = "<div class=\"lw-chips\">" + (p.context || []).map(function (c) { return t(c.id, c.label, "lw-chip" + hid(c)); }).join("") + "</div>";
+      return chrome(type, p, "<div class=\"lw-main lw-chatmain\">" + ctx + messages(p.messages) + composer("prompt", "Ask Copilot", "send") + "</div>");
+    },
+    "generic.window": function (type, p) {
+      return chrome(type, p, ((p.nav || []).length ? nav(p.nav) : "") + "<div class=\"lw-main\"><div class=\"lw-pagehead\"><h3>" + esc(p.title || "") + "</h3></div><div class=\"lw-scroll\">" + blocks(p) + "</div></div>" + panel(p.panel));
+    }
+  };
+
+  function render(scene) {
+    var fn = RENDER[scene.type];
+    if (!fn) return "<div class=\"lw-app\"><p class=\"lw-empty\">Unknown scene type " + esc(scene.type) + "</p></div>";
+    return fn(scene.type, scene.props || {});
+  }
+  var api = {render: render, registry: R, types: Object.keys(RENDER), esc: esc};
+  if (typeof window !== "undefined") window.LWScenes = api;
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+})();
+
+/* mtt-lab-walkthrough - presenter walkthrough engine and learner-guide behaviour.
+   Reads the lab data from <script type="application/json" id="lw-data">; no network, no external code. */
+(function () {
+  "use strict";
+  var doc = document, win = window;
+  var dataEl = doc.getElementById("lw-data");
+  if (!dataEl) return;
+  var D = JSON.parse(dataEl.textContent);
+  var STAGE_W = 1600, STAGE_H = 900;
+  // fixed presenter chrome (px): caption bar, control bar, outer padding and gaps
+  var LAYOUT = {caption: 124, controls: 56, pad: 12, gap: 8};
+  function $(s, r) { return (r || doc).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || doc).querySelectorAll(s)); }
+  var reduce = false;
+  try { reduce = !!(win.matchMedia && win.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) { reduce = false; }
+
+  // ---------- layout: the stage always fits with the caption and controls visible ----------
+  function fit(vw, vh) {
+    var reserve = LAYOUT.caption + LAYOUT.controls + LAYOUT.pad * 2 + LAYOUT.gap * 2;
+    var s = Math.min((vw - LAYOUT.pad * 2) / STAGE_W, (vh - reserve) / STAGE_H);
+    s = Math.max(0.2, Math.floor(s * 1000) / 1000);
+    var w = Math.round(STAGE_W * s), h = Math.round(STAGE_H * s);
+    return {scale: s, stageW: w, stageH: h, total: h + reserve, controlsBottom: LAYOUT.pad + h + LAYOUT.gap + LAYOUT.caption + LAYOUT.gap + LAYOUT.controls};
+  }
+  var stage = $("#lw-stage"), box = $("#lw-stagebox"), host = $("#lw-scene"), cursor = $("#lw-cursor"), ring = $("#lw-ring");
+  var scale = 1;
+  function layout() {
+    if (!stage) return;
+    var f = fit(win.innerWidth || 1280, win.innerHeight || 720);
+    scale = f.scale;
+    stage.style.transform = "scale(" + f.scale + ")";
+    box.style.width = f.stageW + "px";
+    box.style.height = f.stageH + "px";
+  }
+
+  // ---------- state ----------
+  var steps = D.steps || [], scenes = D.scenes || {};
+  var idx = -1, shownScene = null, run = 0, auto = false, speed = 1, menus = [], completed = -1;
+  function wait(ms, token) {
+    return new Promise(function (res) {
+      if (token !== run || ms <= 0) return res();
+      setTimeout(res, ms / speed);
+    });
+  }
+  function find(id) {
+    var all = $$("[data-id]", stage);
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute("data-id") === id) return all[i];
+    return null;
+  }
+  function rectIn(el) {
+    var r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return {x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale};
+  }
+  var SCROLLERS = ".lw-scroll, .lw-panel, .lw-msgs, .lw-shellbody, .lw-canvas, .lw-activity, .lw-modal, .lw-testpane";
+  function ensureVisible(el) {
+    // bring the target into view inside every scrolling box that holds it (side panels with many fields included)
+    var sc = el.parentNode && el.parentNode.closest ? el.parentNode.closest(SCROLLERS) : null;
+    while (sc && sc !== stage) {
+      var er = el.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+      var top = (er.top - sr.top) / (scale || 1) + sc.scrollTop;
+      if (top < sc.scrollTop || top + el.offsetHeight > sc.scrollTop + sc.clientHeight) sc.scrollTop = Math.max(0, top - 40);
+      sc = sc.parentNode && sc.parentNode.closest ? sc.parentNode.closest(SCROLLERS) : null;
+    }
+  }
+  function showRing(el) {
+    if (!el) { ring.classList.remove("is-on"); ring.removeAttribute("data-target"); return; }
+    var r = rectIn(el);
+    ring.style.left = (r.x - 4) + "px"; ring.style.top = (r.y - 4) + "px";
+    ring.style.width = (r.w + 8) + "px"; ring.style.height = (r.h + 8) + "px";
+    ring.setAttribute("data-target", el.getAttribute("data-id") || "");
+    ring.classList.add("is-on");
+  }
+  function moveCursor(el, token, fast) {
+    var r = rectIn(el);
+    var x = r.x + Math.min(r.w * 0.5, 60), y = r.y + r.h * 0.55;
+    var cx = parseFloat(cursor.getAttribute("data-x") || "800"), cy = parseFloat(cursor.getAttribute("data-y") || "450");
+    var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy));
+    var ms = fast ? 0 : Math.max(250, Math.min(900, dist / 1.6));
+    cursor.style.transition = ms ? "transform " + Math.round(ms / speed) + "ms cubic-bezier(.3,.7,.3,1)" : "none";
+    cursor.style.transform = "translate(" + x + "px," + y + "px)";
+    cursor.setAttribute("data-x", x); cursor.setAttribute("data-y", y);
+    cursor.classList.add("is-on");
+    return wait(ms, token);
+  }
+  function ripple(token, fast) {
+    if (fast || reduce) return Promise.resolve();
+    var rp = doc.createElement("span");
+    rp.className = "lw-ripple";
+    rp.style.left = cursor.getAttribute("data-x") + "px"; rp.style.top = cursor.getAttribute("data-y") + "px";
+    stage.appendChild(rp);
+    setTimeout(function () { if (rp.parentNode) rp.parentNode.removeChild(rp); }, 650);
+    return wait(260, token);
+  }
+  function inputOf(el) { return el.querySelector(".lw-input") || el; }
+  function typeInto(el, text, token, fast) {
+    var inp = inputOf(el);
+    text = String(text == null ? "" : text);
+    if (fast || reduce || text.length > 160) { inp.textContent = text; return Promise.resolve(); }
+    inp.textContent = "";
+    inp.classList.add("is-typing");
+    var i = 0;
+    return new Promise(function (res) {
+      (function tick() {
+        if (token !== run) { inp.textContent = text; inp.classList.remove("is-typing"); return res(); }
+        i = Math.min(text.length, i + (text.length > 60 ? 3 : 1));
+        inp.textContent = text.slice(0, i);
+        if (i >= text.length) { inp.classList.remove("is-typing"); return res(); }
+        setTimeout(tick, 32 / speed);
+      })();
+    });
+  }
+  function activate(el) {
+    if (!el) return;
+    var group = el.parentNode;
+    if (group) Array.prototype.forEach.call(group.children, function (c) { c.classList.remove("is-active"); });
+    el.classList.add("is-active");
+    var id = el.getAttribute("data-id");
+    var panels = $$("[data-panel]", stage);
+    if (panels.some(function (p) { return p.getAttribute("data-panel") === id; })) {
+      panels.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-panel") === id); });
+      if (id === "tab-review") buildSummary();
+      var rc = find("review-create"), cr = find("create");
+      if (rc && cr) { rc.classList.toggle("lw-hidden", id === "tab-review"); cr.classList.toggle("lw-hidden", id !== "tab-review"); }
+    }
+  }
+  function buildSummary() {
+    var dl = $("[data-summary]", stage);
+    if (!dl) return;
+    var html = "";
+    $$("[data-kind=field]", stage).forEach(function (f) {
+      var v = (inputOf(f).textContent || "").trim();
+      if (v) html += "<div><dt>" + LWScenes.esc(f.getAttribute("data-label")) + "</dt><dd>" + LWScenes.esc(v) + "</dd></div>";
+    });
+    dl.innerHTML = html;
+  }
+  function closeMenus() { menus.forEach(function (m) { if (m.parentNode) m.parentNode.removeChild(m); }); menus = []; }
+  function openMenu(anchor, menu) {
+    closeMenus();
+    var m = doc.createElement("div");
+    m.className = "lw-menu";
+    m.setAttribute("data-anchor", anchor.getAttribute("data-id"));
+    m.setAttribute("data-id", menu.id || (anchor.getAttribute("data-id") + "-menu"));
+    m.innerHTML = (menu.items || []).map(function (it) {
+      return "<span class=\"lw-t lw-menuitem\" data-id=\"" + LWScenes.esc(it.id) + "\" data-label=\"" + LWScenes.esc(it.label) + "\">" + LWScenes.esc(it.label) + "</span>";
+    }).join("");
+    stage.appendChild(m);
+    // anchored to the element the cursor clicked: right edge aligned, just below it (above if no room)
+    var r = rectIn(anchor), w = Math.max(220, m.offsetWidth || 0), h = m.offsetHeight || (menu.items || []).length * 44;
+    var left = Math.max(8, Math.min(STAGE_W - w - 8, r.x + r.w - w));
+    var top = r.y + r.h + 6;
+    if (top + h > STAGE_H - 8) top = Math.max(8, r.y - h - 6);
+    m.style.left = left + "px"; m.style.top = top + "px"; m.style.minWidth = w + "px";
+    menus.push(m);
+  }
+  function effects(st) {
+    (st.reveal || []).forEach(function (id) {
+      var e = find(id);
+      if (!e) return;
+      e.classList.remove("lw-hidden");
+      // a chat message appears in time order: after what was said before it
+      if (e.classList.contains("lw-msg") && e.parentNode) { e.parentNode.appendChild(e); e.parentNode.scrollTop = e.parentNode.scrollHeight; }
+    });
+    (st.hide || []).forEach(function (id) { var e = find(id); if (e) e.classList.add("lw-hidden"); });
+    if (st.activate) activate(find(st.activate));
+    var set = st.set || {};
+    Object.keys(set).forEach(function (id) { var e = find(id); if (e) inputOf(e).textContent = set[id]; });
+  }
+  function fieldByLabel(label) {
+    var all = $$("[data-kind=field]", stage);
+    for (var i = 0; i < all.length; i++) if (all[i].getAttribute("data-label") === label) return all[i];
+    return null;
+  }
+  function addBubble(pane, who, text, id) {
+    var list = pane ? $(".lw-msgs", pane) : $(".lw-msgs", stage);
+    if (!list) return null;
+    var b = doc.createElement("div");
+    b.className = "lw-msg lw-msg--" + who + " lw-t";
+    b.setAttribute("data-id", id); b.setAttribute("data-label", text);
+    var sp = doc.createElement("span"); sp.className = "lw-bubble"; sp.textContent = text;
+    b.appendChild(sp); list.appendChild(b);
+    list.scrollTop = list.scrollHeight;
+    return b;
+  }
+
+  // ---------- one step: animated, or instant when replaying earlier steps ----------
+  function apply(st, token, fast) {
+    // every continuation re-checks the run token, so a superseded step can never write into a newer scene
+    var live = function (fn) { return function (v) { return token === run ? fn(v) : undefined; }; };
+    var el = st.target ? find(st.target) : null;
+    if (st.target && !(st.menuItem) ) closeMenus();
+    var chain = Promise.resolve();
+    if (el) ensureVisible(el);
+    var a = st.action;
+    if (a === "fill") {
+      (st.fields || []).forEach(function (f) {
+        chain = chain.then(live(function () {
+          var fe = fieldByLabel(f.label);
+          if (!fe) return;
+          var panel = fe.closest ? fe.closest("[data-panel]") : null;
+          if (panel && !panel.classList.contains("is-active")) activate(find(panel.getAttribute("data-panel")));
+          ensureVisible(fe);
+          if (!fast) showRing(fe);
+          return moveCursor(fe, token, fast).then(function () { return ripple(token, fast); }).then(function () {
+            var fv = fe.querySelector(".lw-fill-v");
+            if (fv && f.fill) fv.textContent = f.fill === "custom" ? "Custom value" : f.fill === "ai" ? "Dynamically fill with AI" : f.fill;
+            fe.classList.toggle("is-on", /^(yes|on)$/i.test(String(f.value)));
+            if (token !== run) return;
+            return typeInto(fe, f.value, token, fast);
+          });
+        }));
+      });
+      return chain.then(live(function () { effects(st); }));
+    }
+    if (a === "chat") {
+      var pane = el ? (el.closest(".lw-testpane") || el.closest(".lw-main")) : null;
+      chain = chain.then(live(function () { return el ? moveCursor(el, token, fast) : null; }))
+        .then(live(function () { if (!fast) showRing(el); return el ? typeInto(el, st.text, token, fast) : null; }))
+        .then(live(function () { var s = pane ? $(".lw-send", pane) : null; return s ? moveCursor(s, token, fast).then(function () { return ripple(token, fast); }) : null; }))
+        .then(live(function () { if (el) inputOf(el).textContent = ""; addBubble(pane, "user", st.text, st.id + "-ask"); return wait(fast ? 0 : 700, token); }))
+        .then(live(function () {
+          effects(st);
+          // a check result is shown as an observation ("Expected: ..."), never as words put in the agent's mouth
+          var b = st.expected ? addBubble(pane, "system", "Expected: " + st.expected, st.id + "-reply") : (st.reply ? addBubble(pane, "agent", st.reply, st.id + "-reply") : null);
+          if (b && !fast) showRing(b);
+        }));
+      return chain;
+    }
+    if (!el) { effects(st); return chain; }
+    if (a === "show") { return chain.then(live(function () { effects(st); })); }
+    chain = chain.then(live(function () { return moveCursor(el, token, fast); }));
+    if (a === "point") return chain.then(live(function () { effects(st); }));
+    if (a === "type") return chain.then(live(function () { return ripple(token, fast); })).then(live(function () { return typeInto(el, st.text, token, fast); })).then(live(function () { effects(st); }));
+    // click and menu
+    return chain.then(live(function () { return ripple(token, fast); })).then(live(function () {
+      if (/\blw-(tab|navitem|chip|sheet)\b/.test(el.className)) activate(el);
+      if (st.target === "review-create" && find("tab-review")) { activate(find("tab-review")); var v = find("validation"); if (v) v.classList.remove("lw-hidden"); }
+      if (a === "menu" && st.menu) openMenu(el, st.menu); else if (st.menuItem) closeMenus();
+      effects(st);
+    }));
+  }
+
+  function renderScene(id) {
+    closeMenus();
+    var sc = scenes[id];
+    host.innerHTML = sc ? LWScenes.render(sc) : "";
+    stage.setAttribute("aria-label", "Simplified recreation, not a screenshot: " + (sc ? (sc.title || sc.type) : ""));
+    shownScene = id;
+  }
+  function caption(st, i) {
+    var ex = (D.exercises || []).filter(function (e) { return e.id === st.exercise; })[0];
+    $("#lw-cap-step").textContent = "Step " + (i + 1) + " of " + steps.length + (ex ? " · " + ex.label : "");
+    $("#lw-cap-title").textContent = st.caption || "";
+    var sub = st.sub || "";
+    if (st.expected) sub = (sub ? sub + " " : "") + "Expected: " + st.expected;
+    $("#lw-cap-sub").textContent = sub;
+    var cb = $("#lw-cap-copy");
+    if (st.copy) { cb.classList.remove("lw-hidden"); $("#lw-cap-copytext").textContent = st.copy; } else cb.classList.add("lw-hidden");
+    var jump = $("#lw-jump");
+    if (jump && ex) jump.value = ex.id;
+    $("#lw-back").disabled = i <= 0;
+    $("#lw-next").disabled = i >= steps.length - 1;
+  }
+  function goTo(i, opts) {
+    opts = opts || {};
+    if (!steps.length) return Promise.resolve();
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    run++;
+    var token = run, st = steps[i];
+    // step on from the live screen only when the previous step finished; an interrupted step is rebuilt instead
+    var forward = i === idx + 1 && completed === idx && shownScene === st.scene && !opts.replay;
+    var ready = Promise.resolve();
+    if (!forward) {
+      renderScene(st.scene);
+      // rebuild the screen state instantly, one earlier step after another
+      steps.slice(0, i).forEach(function (prev) { if (prev.scene === st.scene) ready = ready.then(function () { return token === run ? apply(prev, token, true) : null; }); });
+    }
+    idx = i;
+    caption(st, i);
+    showRing(null);
+    completed = -1;
+    return ready.then(function () { return token === run ? apply(st, token, !!opts.fast) : null; }).then(function () {
+      if (token !== run) return;
+      completed = i;
+      var el = st.action === "chat" ? (find(st.id + "-reply") || find(st.id + "-ask")) : st.action === "fill" ? fieldByLabel(((st.fields || []).slice(-1)[0] || {}).label) : (st.target ? find(st.target) : null);
+      showRing(el);
+      if (auto) {
+        var dwell = 2200 + 30 * ((st.caption || "").length + (st.sub || "").length);
+        return wait(dwell, token).then(function () { if (token === run && auto && idx < steps.length - 1) goTo(idx + 1); else if (idx >= steps.length - 1) setAuto(false); });
+      }
+    });
+  }
+  function setAuto(on) {
+    auto = !!on;
+    var b = $("#lw-auto");
+    if (b) { b.setAttribute("aria-pressed", auto ? "true" : "false"); b.textContent = auto ? "Pause" : "Auto-play"; }
+    if (auto && body.classList.contains("mode-presenter")) goTo(idx < 0 ? 0 : idx, {replay: true});
+  }
+
+  // ---------- modes, deep links, keyboard ----------
+  var body = doc.body;
+  function setMode(mode, at) {
+    var pres = mode === "presenter";
+    body.classList.toggle("mode-presenter", pres);
+    body.classList.toggle("mode-guide", !pres);
+    $$("[data-mode]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === mode ? "true" : "false"); });
+    if (pres) {
+      layout();
+      var start = 0;
+      if (at) {
+        var ex = (D.exercises || []).filter(function (e) { return e.id === at; })[0];
+        if (ex) start = ex.first; else steps.forEach(function (s, k) { if (s.id === at) start = k; });
+      } else if (idx >= 0) start = idx;
+      goTo(start, {replay: true});
+      var n = $("#lw-next"); if (n) try { n.focus({preventScroll: true}); } catch (e) { n.focus(); }
+    } else {
+      run++; setAuto(false);
+      if (at) { var t = doc.getElementById(at); if (t && t.scrollIntoView) t.scrollIntoView(); }
+    }
+  }
+  function fromHash() {
+    var h = (win.location.hash || "").replace(/^#/, "");
+    var m = h.match(/^(walkthrough|guide)(?:=([\w-]+))?$/);
+    if (m) setMode(m[1] === "walkthrough" ? "presenter" : "guide", m[2]);
+    else if (!body.classList.contains("mode-presenter")) setMode("guide");
+  }
+  function fullscreen() {
+    var el = $("#lw-presenter");
+    try {
+      if (doc.fullscreenElement) doc.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen();
+    } catch (e) { /* not available */ }
+  }
+  doc.addEventListener("keydown", function (e) {
+    if (!body.classList.contains("mode-presenter")) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+    var k = e.key;
+    if (k === "ArrowRight" || k === " " || k === "Spacebar" || k === "PageDown") { e.preventDefault(); if (idx < steps.length - 1) goTo(idx + 1); }
+    else if (k === "ArrowLeft" || k === "PageUp") { e.preventDefault(); if (idx > 0) goTo(idx - 1); }
+    else if (k === "r" || k === "R") { e.preventDefault(); goTo(idx, {replay: true}); }
+    else if (k === "a" || k === "A") { e.preventDefault(); setAuto(!auto); }
+    else if (k === "f" || k === "F") { e.preventDefault(); fullscreen(); }
+    else if (k === "Home") { e.preventDefault(); goTo(0); }
+    else if (k === "End") { e.preventDefault(); goTo(steps.length - 1); }
+  });
+  function on(id, ev, fn) { var el = doc.getElementById(id); if (el) el.addEventListener(ev, fn); }
+  on("lw-next", "click", function () { if (idx < steps.length - 1) goTo(idx + 1); });
+  on("lw-back", "click", function () { if (idx > 0) goTo(idx - 1); });
+  on("lw-replay", "click", function () { goTo(idx, {replay: true}); });
+  on("lw-auto", "click", function () { setAuto(!auto); });
+  on("lw-full", "click", fullscreen);
+  on("lw-speed", "change", function (e) { speed = parseFloat(e.target.value) || 1; });
+  on("lw-jump", "change", function (e) { var ex = (D.exercises || []).filter(function (x) { return x.id === e.target.value; })[0]; if (ex) goTo(ex.first, {replay: true}); });
+  $$("[data-mode]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var mode = b.getAttribute("data-mode");
+      var target = mode === "presenter" ? "#walkthrough" : "#guide";
+      if (win.history && win.history.replaceState) win.history.replaceState(null, "", target);
+      setMode(mode);
+    });
+  });
+  win.addEventListener("hashchange", fromHash);
+  win.addEventListener("resize", layout);
+  doc.addEventListener("fullscreenchange", function () { body.classList.toggle("is-fullscreen", !!doc.fullscreenElement); layout(); });
+
+  // ---------- learner guide: progress by stable step id + versioned key, copy buttons ----------
+  var KEY = D.storageKey;
+  function load() { try { var v = JSON.parse(win.localStorage.getItem(KEY) || "{}"); return v && v.done ? v.done : {}; } catch (e) { return {}; } }
+  function save(done) { try { win.localStorage.setItem(KEY, JSON.stringify({v: D.lab.version, done: done})); } catch (e) { /* storage blocked */ } }
+  var boxes = $$("input[type=checkbox][data-step]");
+  function progress() {
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    var bar = $("#lw-progress"), txt = $("#lw-progress-text");
+    if (bar) { bar.value = n; bar.max = boxes.length || 1; }
+    if (txt) txt.textContent = n + " of " + boxes.length + " steps done";
+  }
+  var done = load();
+  boxes.forEach(function (b) {
+    b.checked = !!done[b.getAttribute("data-step")];
+    b.addEventListener("change", function () {
+      var id = b.getAttribute("data-step");
+      if (b.checked) done[id] = 1; else delete done[id];
+      save(done); progress();
+    });
+  });
+  on("lw-reset", "click", function () { done = {}; save(done); boxes.forEach(function (b) { b.checked = false; }); progress(); });
+  progress();
+  function say(msg) { var sr = $("#lw-sr"); if (sr) { sr.textContent = ""; setTimeout(function () { sr.textContent = msg; }, 30); } }
+  function copyText(text) {
+    function fallback() {
+      var ta = doc.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.className = "lw-offscreen";
+      body.appendChild(ta); ta.select(); var ok = false; try { ok = doc.execCommand("copy"); } catch (e) { ok = false; } body.removeChild(ta); return ok;
+    }
+    if (win.navigator && win.navigator.clipboard && win.navigator.clipboard.writeText) {
+      return win.navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+    }
+    return Promise.resolve(fallback());
+  }
+  doc.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("button[data-copy]") : null;
+    if (!b) return;
+    var src = doc.getElementById(b.getAttribute("data-copy"));
+    if (!src) return;
+    Promise.resolve(copyText(src.textContent)).then(function (ok) { say(ok ? "Copied to the clipboard" : "Copy failed: select the text and copy it"); });
+  });
+
+  win.LWPlayer = {fit: fit, goTo: goTo, setMode: setMode, state: function () { return {idx: idx, scene: shownScene, auto: auto, steps: steps.length}; }, find: find, LAYOUT: LAYOUT};
+  layout();
+  fromHash();
+})();
+</script>
+</body>
+</html>
